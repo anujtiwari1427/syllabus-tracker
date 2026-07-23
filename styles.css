@@ -1447,11 +1447,19 @@ body {
     padding: 12px;
   }
 
-  .topic-main {
+  .topic-left {
     width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .topic-meta {
+  .topic-title-text {
+    white-space: normal;
+    word-break: break-word;
+    font-size: 0.88rem;
+  }
+
+  .topic-right {
     width: 100%;
     justify-content: space-between;
     border-top: 1px solid var(--border-subtle);
