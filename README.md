@@ -1,8 +1,8 @@
-# 🎓 SyllabusPro — Apple-Inspired Minimalist Syllabus & Study Tracker
+# 🎓 SyllabusPro — Modern Minimalist Syllabus & Study Tracker
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/UI-Apple%20Minimalist-0071e3?style=for-the-badge&logo=apple" alt="Apple Minimalist UI">
+  <img src="https://img.shields.io/badge/UI-Minimalist-0071e3?style=for-the-badge" alt="Minimalist UI">
   <img src="https://img.shields.io/badge/Vanilla-JS%20%2F%20HTML5%20%2F%20CSS3-ff9f0a?style=for-the-badge" alt="Stack">
   <img src="https://img.shields.io/badge/Author-Anuj%20Tiwari-bf5af2?style=for-the-badge" alt="Author">
 </p>
@@ -29,7 +29,7 @@
 - 🔄 **Spaced Repetition Tracking**:
   - Integrated 3-revision interval dots (Day 1, Day 3, Day 7) for long-term retention.
 - 🌗 **Dark & Light Mode**:
-  - Apple-inspired glassmorphic dark mode and clean light theme.
+  - Modern glassmorphic dark mode and clean light theme.
 - 💾 **Data Backup & Restore**:
   - Export full syllabus state to JSON backup files and restore anytime.
 
@@ -38,7 +38,7 @@
 ## 🛠️ Technology Stack
 
 - **Frontend Core**: HTML5, Vanilla JavaScript (ES6+), Modern Vanilla CSS3
-- **Design System**: Apple-inspired Glassmorphic UI design with custom HSL color tokens, micro-animations, and CSS backdrop-filters
+- **Design System**: Modern Glassmorphic UI design with custom HSL color tokens, micro-animations, and CSS backdrop-filters
 - **Typography**: Google Fonts (`Outfit` for executive titles + `Inter` for crisp body readability)
 - **Icons**: FontAwesome 6 Pro CDN
 
