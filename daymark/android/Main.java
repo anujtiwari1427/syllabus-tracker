@@ -13,6 +13,7 @@ public class Main extends Activity {
         getWindow().setStatusBarColor(0xff131518);
         getWindow().setNavigationBarColor(0xff131518);
         Reminder.channel(this);
+        Reminder.schedule(this);
         w=new WebView(this);
         WebSettings s=w.getSettings();
         s.setJavaScriptEnabled(true);
