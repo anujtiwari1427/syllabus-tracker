@@ -1,0 +1,22 @@
+name: Verify Daymark release
+on:
+  push:
+    paths: ['daymark/download/Daymark.apk']
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd daymark/download
+          B="$ANDROID_HOME/build-tools/35.0.0"
+          "$B/apksigner" verify --verbose --print-certs Daymark.apk | tee verify.log
+          grep 'certificate SHA-256 digest:' verify.log | cmp signer.sha256 -
+          "$B/zipalign" -c 4 Daymark.apk
+          "$B/aapt" dump badging Daymark.apk | grep -E '^package:|launchable-activity'
+          unzip -p Daymark.apk assets/index.html | cmp ../index.html -
+          sha256sum Daymark.apk

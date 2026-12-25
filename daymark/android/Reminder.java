@@ -5,13 +5,13 @@ import android.os.Build;
 import java.util.Calendar;
 
 public class Reminder extends BroadcastReceiver {
-    static final String CHANNEL="study", RING="in.daymark.planner.RING";
+    static final String CHANNEL="tasks", RING="in.daymark.planner.RING";
     static final int FLAGS=PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE;
     static SharedPreferences prefs(Context c){return c.getSharedPreferences("study",0);}
     static NotificationManager manager(Context c){return c.getSystemService(NotificationManager.class);}
     static void channel(Context c){
         if(Build.VERSION.SDK_INT>=26)
-            manager(c).createNotificationChannel(new NotificationChannel(CHANNEL,"Daily study reminder",NotificationManager.IMPORTANCE_DEFAULT));
+            manager(c).createNotificationChannel(new NotificationChannel(CHANNEL,"Daily task reminder",NotificationManager.IMPORTANCE_DEFAULT));
     }
     static boolean allowed(Context c){
         if(Build.VERSION.SDK_INT>=24 && !manager(c).areNotificationsEnabled())return false;
@@ -40,8 +40,8 @@ public class Reminder extends BroadcastReceiver {
         if(!allowed(c))return;
         Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
         Intent open=new Intent(c,Main.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        b.setSmallIcon(R.drawable.check).setContentTitle(test?"Reminders are ready":"Time to study")
-         .setContentText(test?"Your Daymark test notification.":"Open your daily plan and start your next session.")
+        b.setSmallIcon(R.drawable.check).setContentTitle(test?"Reminders are ready":"Your daily to-do list")
+         .setContentText(test?"Your Daymark test notification.":"Review your tasks and choose what to do next.")
          .setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,1,open,FLAGS));
         if(Build.VERSION.SDK_INT<26)b.setDefaults(Notification.DEFAULT_SOUND);
         manager(c).notify(7,b.build());

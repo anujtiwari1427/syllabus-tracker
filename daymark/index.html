@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Daymark · Study planner</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Daymark · Tasks</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:730px;padding:24px 17px 116px;background:#f6f6f2;color:#202924;font:15px system-ui}button,input,select{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:9px;border-radius:14px}button{font-weight:600;transition:.18s}button:active{transform:scale(.95)}header,section,article,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:21px;letter-spacing:-1px;font-weight:750}svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header b{background:#224c3c;color:#e3f99f;padding:7px;border-radius:12px;margin-right:7px}header button,article,nav,dialog{background:white;box-shadow:0 3px 16px #182d2010}h1{letter-spacing:-1.4px;font-size:31px;margin:26px 0 14px}h2{font-size:19px;letter-spacing:-.6px;margin:22px 0 14px}small,p,label{color:#69726e;font-size:13px;line-height:1.6}small{display:block;font-weight:450;margin-top:4px}section{background:linear-gradient(120deg,#153e32,#306550);color:white;border-radius:25px;padding:24px 20px}section strong{display:block;font-size:30px;letter-spacing:-1px;margin:8px 0 4px}section small{color:#d5e6dd}.ring{border-radius:50%;padding:9px;background:conic-gradient(#dcf99a var(--p),#ffffff25 0)}.ring b{display:grid;place-items:center;background:#295945;border-radius:50%;width:82px;height:82px;font-size:23px}article{padding:15px 12px;border-radius:19px;margin:10px 0;animation:enter .22s ease-out}@keyframes enter{from{opacity:.4;transform:translateY(4px)}}.grow{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:2px}.done{text-decoration:line-through;color:#78827b}.check{border:2px solid #ccd3ce;border-radius:50%;width:27px;height:27px;padding:0;margin:4px}.yes,.active,.primary{background:#204c3c;color:white;border-color:#204c3c}.tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:8px;margin-bottom:6px;font-weight:650;color:#313c37}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:19px}.week button{padding:9px 0}.week small{color:inherit;font-size:11px;margin:0 0 4px}.week i{display:block;width:5px;height:5px;border-radius:50%;margin:6px auto 0}nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(94%,690px);padding:8px;border-radius:24px;gap:2px}nav button{flex:1;font-size:11px;color:#626e66}nav svg{display:block;margin:0 auto 4px}nav .add{background:#daf39d;font-size:26px;flex:none;width:52px;color:#193729}dialog{border:none;border-radius:24px;width:min(94%,440px);padding:22px;color:inherit}dialog::backdrop{background:#10251eb0}input,select{width:100%;padding:12px;background:#f3f5f1;margin:4px 0 13px;min-width:0}label{display:block;flex:1;min-width:0}.primary{padding:13px 19px}progress{width:100%;accent-color:#34694c;height:9px}#notice{position:fixed;bottom:104px;pointer-events:none;left:5%;width:90%;background:#def4ac;border-radius:16px;padding:16px;z-index:4}summary{cursor:pointer;font-weight:650;padding:14px 4px}details{border-bottom:1px solid #ddd}a{color:#235541} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :root{color-scheme:dark;--gold:#ffc698;--muted:#b8b9c1;--panel:#202227;--line:#32343a}
@@ -33,6 +33,24 @@ details{border-color:var(--line)}progress{accent-color:var(--gold)}summary{paddi
 @keyframes pop{50%{transform:scale(1.14)}}@keyframes slide{from{transform:translateY(10px);opacity:.4}}
 @media(prefers-reduced-motion:no-preference){.slide,dialog[open]{animation:slide .24s ease-out}.land circle{animation:rise .65s ease-out}@keyframes rise{from{transform:translateY(9px)}}}
 @media(max-width:355px){body{padding-inline:11px}section{padding:13px}.ring b{width:62px;height:62px}nav button{padding:8px 5px}}
+#quick{display:flex;align-items:center;gap:6px;background:#24262b;border:1px solid #414145;padding:5px;border-radius:18px;margin:18px 0 12px}
+#quick input{margin:0;background:none;border:none;padding:11px;font-size:16px}
+#quick button{background:var(--gold);color:#30241f;min-width:44px;font-size:20px}
+#quick .opts{background:transparent;color:var(--muted)}
+#filters{display:flex;gap:6px;overflow:auto;scrollbar-width:none}
+#filters button{white-space:nowrap;font-size:13px;padding:9px 14px;background:#26282e;color:#ddd}
+#filters .active{background:#44382e;color:var(--gold)}
+#search{margin:12px 0 0;background:#212328}
+section{min-height:125px;padding:18px 20px;background:linear-gradient(115deg,#3e323f,#895657 65%,#db9367)}
+section .land{opacity:.9}
+.star{font-size:23px;color:#92969d;padding:6px}.hot{color:var(--gold)}.late{color:#ffab9b}
+#empty{text-align:center;padding:30px 8px}#empty b{display:block;font-size:19px}
+#empty svg{width:54px;height:54px;color:var(--gold);margin-bottom:16px;stroke-width:1.25}
+textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:#141619;color:white;font:inherit;padding:12px;resize:vertical}
+nav button{padding:10px 4px;font-size:12px}nav .add{font-size:23px}
+.row h2{margin:16px 0 7px}.grow small{overflow-wrap:anywhere}
+dialog{padding:18px}dialog form .row{margin-top:8px}#urgent{width:auto;accent-color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){article{animation:slide .18s ease-out}}
 </style>
 <header><span><b><svg viewBox="0 0 24 24"><path d="M3 7v13l9-4 9 4V7M6 6l5 5 8-9"/></svg></b>Daymark</span><button aria-label="Daily reminders" onclick="remind()"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0114 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0"/></svg></button></header>
 <main id="view"></main><nav id="bar"></nav><dialog id="modal"></dialog><div hidden id="notice" role="alert" onclick="this.hidden=true"></div>
@@ -40,47 +58,58 @@ details{border-color:var(--line)}progress{accent-color:var(--gold)}summary{paddi
 const pad=n=>String(n).padStart(2,'0'),iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),today=()=>iso(new Date()),date=s=>new Date(s+'T12:00'),shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)},esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=(s,o)=>date(s).toLocaleDateString('en-US',o)
 let day=today(),page=0,state
 try{state=JSON.parse(localStorage.daymark)}catch{}
-const subjects=['Artificial intelligence','English','Python','Data science','Databases','Career skills'],colors=['#e2ddfc','#ffe4ca','#d6edff','#d7f0df','#ffdbdb','#f5e9ad']
-if(!state){state={tasks:[],alarm:'18:00',enabled:false}
-let units=[
-['PEAS framework','Problem formulation','Five components of a search problem','Breadth-first search','Depth-first search','Uniform-cost search','Heuristics & optimality','Time and space complexity','Generative AI','AI agents','Large language models','Prompt engineering'],
-['Introduce yourself in English','Summarise an AI concept aloud','Practise interview answers','Write a project summary','Present a data insight','Explain a model in plain English'],
-['Advanced Python functions','NumPy arrays','Pandas data cleaning','Matplotlib charts','Python generators','Python mini project'],
-['Machine learning basics','Deep learning','TensorFlow & Keras','Natural language processing','MLOps basics','Model evaluation'],
-['PostgreSQL queries','SQL joins','Cloud databases','Data warehouses','Big data basics','SQL case study'],
-['Quantitative aptitude','Power BI dashboards','Data analyst case study','Business analysis','Explore IBM and Google courses','Review your portfolio']]
-let counts=subjects.map(()=>0)
-for(let i=0;i<48;i++){let c=[0,0,0,1,2,3,4,5][i%8];state.tasks.push({c:subjects[c],title:units[c][counts[c]++],day:shift(day,Math.floor(i/6)),time:(18+Math.floor(i%6/3))+':'+pad(i%3*20),mins:20,done:false})}}
-let tasks=state.tasks
 function toast(msg){notice.textContent=msg;notice.hidden=false;clearTimeout(window.timer);window.timer=setTimeout(()=>notice.hidden=true,2500)}
 function save(){try{localStorage.daymark=JSON.stringify(state)}catch{toast('Storage unavailable. Changes will last only this session.')}}
-save()
-function go(i){page=i;if(!i)day=today();render();scrollTo(0,0)}
-function change(n){day=shift(day,n);render()}
-function list(arr){return arr.slice().sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time)).map(t=>{let i=tasks.indexOf(t);return '<article><button aria-label="Toggle completion" class="check '+(t.done?'yes':'')+'" onclick="toggle('+i+')">'+(t.done?'✓':'')+'</button><button class=grow onclick="edit('+i+')"><span class=tag style="--tone:'+colors[Math.max(0,subjects.indexOf(t.c))%6]+'">'+esc(t.c)+'</span><br><span class="'+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+(page||t.day!=day?fmt(t.day,{month:'short',day:'numeric'})+' · ':'')+t.time+' · '+t.mins+' min</small></button>'+(t.done?'':'<button class=play aria-label="Start timer" onclick="focusTask('+i+')"><svg viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg></button>')+'</article>'}).join('')||'<p>No sessions planned. Tap + to schedule one.</p>'}
-let lastView=''
-function render(){
-let prev=document.querySelector('.ring'),old=prev&&prev.style.getPropertyValue('--p')
-
-bar.innerHTML=['Today','Syllabus','Agenda'].map((s,i)=>'<button class="'+(page==i?'active':'')+'" onclick="go('+i+')"><svg viewBox="0 0 24 24"><path d="'+['M3 10L12 3 21 10V21H3Z M9 21V14H15V21','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21','M3 5H21V21H3Z M3 10H21M8 3V7M16 3V7'][i]+'"/></svg>'+s+'</button>').join('')+'<button aria-label="Add task" class=add onclick="edit()">+</button>'
-let a=page?tasks:tasks.filter(t=>t.day==day),done=a.filter(t=>t.done),sum=x=>x.reduce((s,t)=>s+t.mins,0),pct=Math.round(done.length*100/(a.length||1)),open=[...view.querySelectorAll('details')].map(d=>d.open)
-let h='<h1>'+['Daily plan','Syllabus','Agenda'][page]+'</h1>'
-if(!page){let start=shift(day,-((date(day).getDay()+6)%7))
-h+='<div class=row><button aria-label="Previous week" onclick="change(-7)">‹</button><button onclick="go(0)">'+fmt(day,{month:'long',year:'numeric'})+' · Today ↗</button><button aria-label="Next week" onclick="change(7)">›</button></div><div class=week>'+Array.from({length:7},(_,i)=>{let s=shift(start,i);return '<button class="'+(s==day?'active':'')+'" onclick="change('+(i-(date(day).getDay()+6)%7)+')"><small>'+fmt(s,{weekday:'short'})+'</small>'+date(s).getDate()+'<i style="background:'+(tasks.some(t=>t.day==s)?s==day?'#352c25':'#ffc698':'transparent')+'"></i></button>'}).join('')+'</div>'}
-h+='<section><svg class=land viewBox="0 0 380 168" preserveAspectRatio="none" aria-hidden="true"><circle cx="239" cy="71" r="38" fill="#ffdb9e"/><path fill="#a36760" d="M0 130L90 104 157 113 218 89 237 93 310 63 380 70V168H0Z"/><path fill="#644456" d="M0 132L100 123 147 136 241 108 260 111 350 82 380 87V168H0Z"/><path fill="#392f43" d="M0 137Q90 168 199 136T380 112V168H0Z"/><path fill="#282638" d="M0 150Q190 180 380 121V168H0Z"/></svg><div>'+(page?'Overall progress':day==today()?'Today’s progress':fmt(day,{weekday:'long',day:'numeric',month:'short'}))+'<strong>'+done.length+' / '+a.length+' tasks</strong><small>'+sum(done)+' of '+sum(a)+' min completed</small></div><div class=ring style="--p:'+pct+'%"><b>'+pct+'%</b></div></section>'
-if(page==1)h+='<h2>Subjects</h2>'+[...new Set(tasks.map(t=>t.c))].map((c,i)=>{let x=a.filter(t=>t.c==c),n=x.filter(t=>t.done).length;return '<details '+(open[i]?'open':'')+'><summary>'+esc(c)+' · '+n+'/'+x.length+'<progress value="'+n+'" max="'+x.length+'"></progress></summary>'+list(x)+'</details>'}).join('')+'<p>Add a subject by typing its name when creating a task.</p>'
-else if(page==2)h+=['Overdue','Upcoming','Completed'].map((s,i)=>'<h2>'+s+'</h2>'+list(tasks.filter(t=>(t.done?2:t.day<today()?0:1)==i))).join('')
-else h+='<div class=row><h2>Study sessions</h2><small>'+ (sum(a)-sum(done))+' min left</small></div>'+list(a)
-view.innerHTML=h
-let ring=document.querySelector('.ring')
-if(lastView===page+day&&old){ring.style.setProperty('--p',old);ring.offsetWidth;ring.style.setProperty('--p',pct+'%')}
-if(lastView!==page+day){view.classList.remove('slide');view.offsetWidth;view.classList.add('slide')}
-lastView=page+day
-}
 function popup(title,body){modal.innerHTML='<div class=row><h2>'+title+'</h2><button aria-label="Close" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
-function edit(i=-1){let t=tasks[i]||{title:'',c:'',day:page?today():day,time:'18:00',mins:20}
-popup(i<0?'New task':'Edit task','<form id=entry><label>Task<input name=title required maxlength=120 value="'+esc(t.title)+'"></label><label>Subject<input name=c required maxlength=60 list=courses value="'+esc(t.c)+'"></label><datalist id=courses>'+[...new Set([...subjects,...tasks.map(t=>t.c)])].map(s=>'<option value="'+esc(s)+'">').join('')+'</datalist><label>Date<input type=date name=day required value="'+t.day+'"></label><div class=row><label>Start<input name=time type=time required value="'+t.time+'"></label><label>Minutes<input name=mins type=number min=1 max=1440 required value="'+t.mins+'"></label></div><div class=row>'+(i<0?'':'<button type=button style="color:#ffaaa6" onclick="if(confirm(\'Delete this task?\')){tasks.splice('+i+',1);save();modal.close();render()}">Delete</button>')+'<button class=primary>Save task</button></div></form>')
-entry.onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));if(!v.title.trim()||!v.c.trim())return alert('Enter a task and subject.');v.mins=+v.mins;v.c=v.c.trim();v.done=!!t.done;if(i<0)tasks.push(v);else tasks[i]=v;day=v.day;save();modal.close();render()}}
+if(!state)state={tasks:[],alarm:'18:00',enabled:false}
+let tasks=state.tasks
+if(!state.todo){for(let t of tasks)t.study=true;state.todo=true}
+save()
+const lists=['My tasks','Today','Important','Done','Study']
+let group='',searching=false
+function go(i){page=i;group='';searching=false;render();scrollTo(0,0)}
+function render(){
+ const visible=tasks.filter(t=>!!t.study===(page===4)),complete=visible.filter(t=>t.done).length,pct=Math.round(100*complete/(visible.length||1))
+ let categories=[...new Set(visible.map(t=>t.c).filter(Boolean))]
+ if(!categories.includes(group))group=''
+ view.innerHTML='<div class=row><h1>'+lists[page]+'</h1><button aria-label="Search tasks" onclick="searching=!searching;render();if(searching)query.focus()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg></button></div>'+
+ (searching?'<input id=query placeholder="Search tasks, lists or notes" oninput="draw()">':'<section><svg class=land viewBox="0 0 380 168" preserveAspectRatio="none" aria-hidden="true"><circle cx="239" cy="71" r="38" fill="#ffdb9e"/><path fill="#a36760" d="M0 130L90 104 157 113 218 89 237 93 310 63 380 70V168H0Z"/><path fill="#644456" d="M0 132L100 123 147 136 241 108 260 111 350 82 380 87V168H0Z"/><path fill="#392f43" d="M0 137Q90 168 199 136T380 112V168H0Z"/><path fill="#282638" d="M0 150Q190 180 380 121V168H0Z"/></svg><div>'+fmt(today(),{weekday:"long",month:"short",day:"numeric"})+'<strong>'+(visible.length-complete)+' open</strong><small>'+complete+' of '+visible.length+' completed</small></div><div class=ring style="--p:'+pct+'%"><b>'+pct+'%</b></div></section>')+
+ (page===3?'':'<form id=quick><input id=titleBox placeholder="Add a task…" maxlength=160 required aria-label="Quick task"><button class=opts type=button aria-label="Set task details" onclick="edit()">•••</button><button aria-label="Add task">+</button></form>')+
+ '<div id=filters>'+['',...categories].map((c,i)=>'<button class="'+(group===c?'active':'')+'" data-i="'+i+'">'+esc(c||'All lists')+'</button>').join('')+'</div><div id=rows></div>'
+ filters.onclick=e=>{if(e.target.tagName==='BUTTON'){group=categories[+e.target.dataset.i-1]||'';filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));draw()}}
+ let q=document.getElementById('quick')
+ if(q)q.onsubmit=e=>{e.preventDefault();let t=fresh();if(!t.title)return;tasks.push(t);save();render();titleBox.focus()}
+ bar.innerHTML=['Tasks','Today','Starred','Done','Study'].map((name,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')"><svg viewBox="0 0 24 24"><path d="'+['M4 5H5M4 12H5M4 19H5M10 5H21M10 12H21M10 19H21','M3 5H21V21H3Z M3 10H21M8 3V7M16 3V7','M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z','M4 12L10 18L21 5','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'][i]+'"/></svg>'+name+'</button>').join('')
+ draw()
+}
+function fresh(){return {title:(document.getElementById('titleBox')?.value||'').trim(),day:page===1?today():'',time:'',c:group||'Personal',mins:25,star:page===2,study:page===4,done:false}}
+function draw(){
+ let term=(document.getElementById('query')?.value||'').toLowerCase()
+ let a=tasks.filter(t=>!!t.study===(page===4)&&(!group||group===t.c)&&[t.title,t.c,t.notes||''].join(' ').toLowerCase().includes(term)&&(page===4|| (page===3?t.done:!t.done&&(page===0||page===1&&t.day&&t.day<=today()||page===2&&t.star))))
+ const key=t=>(t.day||'9999-99-99')+(t.time||'99:99')
+ a.sort((x,y)=>Number(x.done)-Number(y.done)||key(x).localeCompare(key(y))||Number(!!y.star)-Number(!!x.star))
+ let html='',last=''
+ for(let t of a){
+  let i=tasks.indexOf(t),late=t.day&&t.day<today()&&!t.done
+  let name=t.done?'Completed':late?'Overdue':!t.day?'No due date':t.day===today()?'Today':t.day===shift(today(),1)?'Tomorrow':'Upcoming'
+  if(last!==name){html+='<div class=row><h2 class="'+(late?'late':'')+'">'+name+'</h2></div>';last=name}
+  let meta=[t.c,t.day?fmt(t.day,{day:'numeric',month:'short',...(t.day.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})}):'',t.time,t.notes?'Note':''].filter(Boolean).map(esc).join(' · ')
+  html+='<article><button aria-label="'+(t.done?'Reopen':'Complete')+'" class="check '+(t.done?'yes':'')+'" onclick="toggle('+i+')">'+(t.done?'✓':'')+'</button><button class=grow onclick="edit('+i+')"><span class="'+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+meta+'</small></button><button aria-label="Important" aria-pressed="'+!!t.star+'" class="star '+(t.star?'hot':'')+'" onclick="tasks['+i+'].star=!tasks['+i+'].star;save();render()">'+(t.star?'★':'☆')+'</button></article>'
+ }
+ rows.innerHTML=html||'<div id=empty><svg viewBox="0 0 24 24"><path d="M19 12V21H3V5H13M7 11L11 15L22 3"/></svg><b>'+(term?'No matching tasks':['Your list is clear','Nothing due today','No starred tasks','No completed tasks','No study tasks'][page])+'</b><p>'+(term?'Try another search.':['Type a task above or tap ••• for details.','Add a task here to schedule it for today.','Tap a star to keep a task here.','Check a task off to see it here.','Keep coursework separate from your daily tasks.'][page])+'</p></div>'
+}
+function edit(i=-1){
+ let t=tasks[i]||fresh()
+ popup(i<0?'New task':'Task details','<form id=entry><label>Task<input name=title maxlength=160 required value="'+esc(t.title)+'"></label><label>List<input name=c list=choices maxlength=48 value="'+esc(t.c)+'"></label><datalist id=choices>'+[...new Set(['Personal','Work','Shopping',...tasks.map(x=>x.c)])].map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><div class=row><label>Due date<input type=date name=day value="'+t.day+'"></label><label>Due time<input type=time name=time value="'+t.time+'"></label></div><label>Notes<textarea name=notes maxlength=2000>'+esc(t.notes||'')+'</textarea></label><div class=row><label><input type=checkbox id=urgent name=star '+(t.star?'checked':'')+'> Important</label><label>Focus minutes<input type=number name=mins min=1 max=1440 required value="'+t.mins+'"></label></div><label>Show in<select name=area><option>My tasks</option><option '+(t.study?'selected':'')+'>Study</option></select></label><small>Due times sort tasks. Use the bell for a daily notification.</small><div class=row>'+(i<0?'':'<button type=button style="color:#ffaca1" id=del>Delete</button>')+'<button class=primary>Save task</button></div></form>'+(i>=0&&!t.done?'<button onclick="modal.close();setTimeout(()=>focusTask('+i+'),50)">▷ Start focus timer</button>':''))
+ if(i>=0)del.onclick=()=>{if(confirm('Delete this task?')){tasks.splice(i,1);save();modal.close();render()}}
+ entry.onsubmit=e=>{
+ e.preventDefault();let v=Object.fromEntries(new FormData(e.target));v.title=v.title.trim();if(!v.title)return alert('Enter a task name.')
+ if(v.time&&!v.day)v.day=today()
+ v.c=v.c.trim()||'Personal';v.star=!!v.star;v.mins=+v.mins;v.study=v.area==='Study';v.done=t.done;delete v.area
+ if(i<0)tasks.push(v);else tasks[i]=v
+ save();modal.close();go(v.study?4:v.done?3:page===1&&v.day&&v.day<=today()?1:page===2&&v.star?2:0)
+ }
+}
 const device=window.Device
 function syncBell(){
  let m=device?device.minute():-1
@@ -109,7 +138,7 @@ function result(m){
 function tick(){
  let now=new Date(),key=today()+state.alarm
  if(!device&&state.enabled&&state.last!==key&&now.toTimeString().slice(0,5)>=state.alarm){
- state.last=key;save();toast('Study check-in · '+tasks.filter(t=>!t.done&&t.day==today()).length+' tasks left today')}
+ state.last=key;save();toast('Task check-in · '+tasks.filter(t=>!t.study&&!t.done&&t.day==today()).length+' tasks left today')}
 }
 function focusTask(i){
  let t=tasks[i],left=t.mins*60000,end=Date.now()+left

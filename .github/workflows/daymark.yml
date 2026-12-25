@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/daymark.yml','daymark/android/**','daymark/index.html']
 permissions:
-  contents: write
+  contents: read
 concurrency: daymark-release
 jobs:
   apk:
@@ -34,40 +34,9 @@ jobs:
           "$B/d8" --min-api 23 --lib "$A" classes/in/daymark/planner/*.class
           "$B/aapt" add base.apk classes.dex
           "$B/zipalign" -f 4 base.apk aligned.apk
-      - name: Sign, verify and publish
-        shell: bash
-        env:
-          KEY_B64: ${{ secrets.DAYMARK_KEYSTORE }}
-          KEY_PASS: ${{ secrets.DAYMARK_PASSWORD }}
-        run: |
-          set -euo pipefail
-          B="$ANDROID_HOME/build-tools/35.0.0"
-          DEST="$GITHUB_WORKSPACE/daymark/download"
-          mkdir -p "$DEST"
-          cd "$RUNNER_TEMP/build"
-          umask 077
-          if [ -n "$KEY_B64" ]; then
-            echo "$KEY_B64" | base64 -d > daymark.p12
-          elif [ ! -e "$DEST/signer.sha256" ]; then
-            export KEY_PASS="$(openssl rand -hex 32)"
-            keytool -genkeypair -storetype PKCS12 -keystore daymark.p12 -storepass:env KEY_PASS -alias daymark -keyalg RSA -keysize 3072 -validity 10000 -dname CN=Daymark
-            printf '%s' "$KEY_PASS" > password
-            tar cf - daymark.p12 password | openssl cms -encrypt -binary -aes-256-cbc -outform DER -out "$DEST/signing.cms" backup.crt
-          else
-            echo 'Configure DAYMARK_KEYSTORE and DAYMARK_PASSWORD for updates.'; exit 1
-          fi
-          "$B/apksigner" sign --ks daymark.p12 --ks-pass env:KEY_PASS --out Daymark.apk aligned.apk
-          "$B/apksigner" verify --verbose --print-certs Daymark.apk | tee verify.log
-          grep 'certificate SHA-256 digest:' verify.log > signer
-          if [ -e "$DEST/signer.sha256" ]; then cmp signer "$DEST/signer.sha256"; fi
-          "$B/aapt" dump badging Daymark.apk | grep launchable-activity
-          "$B/aapt" dump xmltree Daymark.apk AndroidManifest.xml | grep -E 'POST_NOTIFICATIONS|BOOT_COMPLETED|Reminder'
-          sha256sum Daymark.apk
-          cp signer "$DEST/signer.sha256"
-          cp Daymark.apk "$DEST/Daymark.apk"
-          cd "$GITHUB_WORKSPACE"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f daymark/download/{Daymark.apk,signer.sha256,signing.cms}
-          git commit -m 'Publish signed Daymark 2 APK with native study reminders'
-          git push origin HEAD:main
+          echo "Unsigned build for offline signing"
+          base64 aligned.apk | sed 's/^/APKDATA:/'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-daymark
+          path: ${{ runner.temp }}/build/aligned.apk
