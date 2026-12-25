@@ -29,8 +29,8 @@ jobs:
           cd build
           cp -r "$GITHUB_WORKSPACE/daymark/android/." .
           cp "$GITHUB_WORKSPACE/daymark/index.html" assets/
-          "$B/aapt" package -f -M AndroidManifest.xml -I "$A" -S res -A assets -J gen -F base.apk
-          javac -source 8 -target 8 -classpath "$A" -d classes *.java gen/in/daymark/planner/R.java
+          "$B/aapt" package -f -M AndroidManifest.xml -I "$A" -S res -A assets -m -J gen -F base.apk
+          javac -source 8 -target 8 -classpath "$A" -d classes *.java $(find gen -name R.java)
           "$B/d8" --min-api 23 --lib "$A" classes/in/daymark/planner/*.class
           "$B/aapt" add base.apk classes.dex
           "$B/zipalign" -f 4 base.apk aligned.apk
