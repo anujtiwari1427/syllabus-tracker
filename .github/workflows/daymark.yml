@@ -18,8 +18,9 @@ jobs:
           B="$ANDROID_HOME/build-tools/35.0.0"
           A="$ANDROID_HOME/platforms/android-35/android.jar"
           if [ ! -f "$A" ] || [ ! -x "$B/d8" ]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'; fi
+          cd "$RUNNER_TEMP"
           mkdir assets classes
-          sed 's@<button onclick="ics()">Download calendar file (.ics)</button>@@;s@target=_blank@@' daymark/index.html > assets/index.html
+          sed 's@<button onclick="ics()">Download calendar file (.ics)</button>@@;s@target=_blank@@' "$GITHUB_WORKSPACE/daymark/index.html" > assets/index.html
           cat > AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="in.daymark.study" android:versionCode="1" android:versionName="1.0">
             <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
@@ -69,8 +70,9 @@ jobs:
           "$B/apksigner" verify --verbose Daymark.apk
           "$B/aapt" dump badging Daymark.apk | grep launchable-activity
           sha256sum Daymark.apk
+          cd "$GITHUB_WORKSPACE"
           mkdir -p daymark/download
-          cp Daymark.apk daymark/download/
+          cp "$RUNNER_TEMP/Daymark.apk" daymark/download/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f daymark/download/Daymark.apk
