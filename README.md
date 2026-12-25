@@ -1,3 +1,9 @@
+## [Download Daymark (HTML)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/index.html)
+
+Save `index.html` and open it in your browser. On Android, if you see source code, long-press the download link and choose **Download link**.
+
+---
+
 # 🎓 SyllabusPro — Modern Minimalist Syllabus & Study Tracker
 
 <p align="center">
