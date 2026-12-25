@@ -1,0 +1,78 @@
+name: Daymark Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daymark.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package offline planner
+        shell: bash
+        run: |
+          set -eu
+          B="$ANDROID_HOME/build-tools/35.0.0"
+          A="$ANDROID_HOME/platforms/android-35/android.jar"
+          if [ ! -f "$A" ] || [ ! -x "$B/d8" ]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'; fi
+          mkdir assets classes
+          sed 's@<button onclick="ics()">Download calendar file (.ics)</button>@@;s@target=_blank@@' daymark/index.html > assets/index.html
+          cat > AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="in.daymark.study" android:versionCode="1" android:versionName="1.0">
+            <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+            <application android:label="Daymark" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+              <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+          cat > Main.java <<'EOF'
+          package in.daymark.study;
+          import android.webkit.*;
+          import android.content.*;
+          import android.net.Uri;
+          public class Main extends android.app.Activity {
+            public void onCreate(android.os.Bundle b){
+              super.onCreate(b);
+              getWindow().setStatusBarColor(0xff204c3c);
+              WebView w=new WebView(this);
+              w.getSettings().setJavaScriptEnabled(true);
+              w.getSettings().setDomStorageEnabled(true);
+              w.getSettings().setAllowFileAccess(false);
+              w.getSettings().setAllowContentAccess(false);
+              w.setWebChromeClient(new WebChromeClient());
+              w.setWebViewClient(new WebViewClient(){
+                public boolean shouldOverrideUrlLoading(WebView v,String u){
+                  if(u.startsWith("https://calendar.google.com/")){
+                    try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}
+                    catch(ActivityNotFoundException e){android.widget.Toast.makeText(Main.this,"Install a browser to open Calendar",1).show();}
+                  }
+                  return true;
+                }
+              });
+              setContentView(w);
+              w.loadUrl("file:///android_asset/index.html");
+            }
+          }
+          EOF
+          javac -source 8 -target 8 -classpath "$A" -d classes Main.java
+          "$B/d8" --min-api 23 --lib "$A" classes/in/daymark/study/*.class
+          "$B/aapt" package -f -M AndroidManifest.xml -I "$A" -A assets -F base.apk
+          "$B/aapt" add base.apk classes.dex
+          "$B/zipalign" -f 4 base.apk aligned.apk
+          keytool -genkeypair -keystore "$RUNNER_TEMP/app.jks" -storepass android -keypass android -alias daymark -keyalg RSA -validity 10000 -dname CN=Daymark
+          "$B/apksigner" sign --ks "$RUNNER_TEMP/app.jks" --ks-pass pass:android --out Daymark.apk aligned.apk
+          "$B/apksigner" verify --verbose Daymark.apk
+          "$B/aapt" dump badging Daymark.apk | grep launchable-activity
+          sha256sum Daymark.apk
+          mkdir -p daymark/download
+          cp Daymark.apk daymark/download/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f daymark/download/Daymark.apk
+          git commit -m 'Publish signed Daymark Android APK'
+          git push origin HEAD:main
