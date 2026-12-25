@@ -1,6 +1,38 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Daymark · Study planner</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:730px;padding:24px 17px 116px;background:#f6f6f2;color:#202924;font:15px system-ui}button,input,select{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:9px;border-radius:14px}button{font-weight:600;transition:.18s}button:active{transform:scale(.95)}header,section,article,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:21px;letter-spacing:-1px;font-weight:750}svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header b{background:#224c3c;color:#e3f99f;padding:7px;border-radius:12px;margin-right:7px}header button,article,nav,dialog{background:white;box-shadow:0 3px 16px #182d2010}h1{letter-spacing:-1.4px;font-size:31px;margin:26px 0 14px}h2{font-size:19px;letter-spacing:-.6px;margin:22px 0 14px}small,p,label{color:#69726e;font-size:13px;line-height:1.6}small{display:block;font-weight:450;margin-top:4px}section{background:linear-gradient(120deg,#153e32,#306550);color:white;border-radius:25px;padding:24px 20px}section strong{display:block;font-size:30px;letter-spacing:-1px;margin:8px 0 4px}section small{color:#d5e6dd}.ring{border-radius:50%;padding:9px;background:conic-gradient(#dcf99a var(--p),#ffffff25 0)}.ring b{display:grid;place-items:center;background:#295945;border-radius:50%;width:82px;height:82px;font-size:23px}article{padding:15px 12px;border-radius:19px;margin:10px 0;animation:enter .22s ease-out}@keyframes enter{from{opacity:.4;transform:translateY(4px)}}.grow{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:2px}.done{text-decoration:line-through;color:#78827b}.check{border:2px solid #ccd3ce;border-radius:50%;width:27px;height:27px;padding:0;margin:4px}.yes,.active,.primary{background:#204c3c;color:white;border-color:#204c3c}.tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:8px;margin-bottom:6px;font-weight:650;color:#313c37}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:19px}.week button{padding:9px 0}.week small{color:inherit;font-size:11px;margin:0 0 4px}.week i{display:block;width:5px;height:5px;border-radius:50%;margin:6px auto 0}nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(94%,690px);padding:8px;border-radius:24px;gap:2px}nav button{flex:1;font-size:11px;color:#626e66}nav svg{display:block;margin:0 auto 4px}nav .add{background:#daf39d;font-size:26px;flex:none;width:52px;color:#193729}dialog{border:none;border-radius:24px;width:min(94%,440px);padding:22px;color:inherit}dialog::backdrop{background:#10251eb0}input,select{width:100%;padding:12px;background:#f3f5f1;margin:4px 0 13px;min-width:0}label{display:block;flex:1;min-width:0}.primary{padding:13px 19px}progress{width:100%;accent-color:#34694c;height:9px}#notice{position:fixed;top:12px;left:5%;width:90%;background:#def4ac;border-radius:16px;padding:16px;z-index:4}summary{cursor:pointer;font-weight:650;padding:14px 4px}details{border-bottom:1px solid #ddd}a{color:#235541} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--gold:#ffc698;--muted:#b8b9c1;--panel:#202227;--line:#32343a}
+body{background:#131518;color:#f8f6f2;font:15px system-ui;padding-top:18px}
+header{font-size:20px}header b,nav .add,.active,.primary,.yes{background:var(--gold);color:#242225;border-color:var(--gold)}
+header button,nav,article,dialog{background:var(--panel);color:#faf8f4;box-shadow:none;border:1px solid var(--line)}
+header button{position:relative;border-radius:50%;width:44px;height:44px}
+header button.on:after{content:"";position:absolute;right:4px;top:2px;background:var(--gold);border:2px solid #202227;border-radius:50%;width:8px;height:8px}
+h1{font-size:32px;margin:23px 0 6px;letter-spacing:-1.3px}
+h2{letter-spacing:-.4px;font-size:18px}small,p,label,nav button{color:var(--muted)}
+.week{margin:5px 0 16px}.week button{background:#1d1f23;border-radius:16px}.week .active{background:var(--gold)}
+.week button:not(.active) i{background-color:var(--gold)}.week small{font-weight:500}
+section{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#443650,#b57568 66%,#ffc38a);min-height:168px;padding:20px;border-radius:24px;margin:14px 0 3px}
+section .land{width:100%;height:100%;position:absolute;inset:0;z-index:-1;stroke:none}
+section strong{font-weight:700;font-size:clamp(24px,7vw,32px);margin:6px 0}
+section small{color:#fff8ec}section>div:first-of-type{font-size:13px;font-weight:600;text-shadow:0 1px 4px #30253799}
+.ring{background:conic-gradient(#ffdaac var(--p),#ffffff40 0);padding:6px;box-shadow:0 5px 25px #33233833;transition:--p .6s ease}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+.ring b{background:#37303b;width:76px;height:76px;font-size:21px}
+article{margin:8px 0;padding:13px 10px;gap:8px;border-radius:18px;animation:none}
+article:active{background:#292b31}.tag{background:transparent!important;color:var(--tone);padding:0;font-weight:600;letter-spacing:.2px}
+.grow{font-size:15px;line-height:1.35;font-weight:550}.grow small{font-size:12px}
+.check{border-color:#62646c;min-width:26px;width:26px;height:26px}.check.yes{border-color:var(--gold);animation:pop .29s ease-out}.done{color:#909198}
+.play{background:#303136;color:var(--gold);border-radius:50%;height:40px;width:40px;display:grid;place-items:center}
+nav{background:#24262bf5;box-shadow:0 10px 40px #0007;bottom:12px;backdrop-filter:blur(18px);padding:7px 10px}
+nav .active{background:#393230;color:var(--gold)}nav .add{border-radius:17px}
+input,select{font-size:16px;background:#141619;border:1px solid #36383f;color:white}
+dialog{max-height:92vh;overflow:auto;padding:20px}dialog h2{margin:8px 0 18px}dialog::backdrop{background:#000a}
+details{border-color:var(--line)}progress{accent-color:var(--gold)}summary{padding:19px 2px}
+#notice{background:var(--gold);color:#242225;box-shadow:0 6px 28px #0005}
+#dial{text-align:center;font-size:52px;font-weight:650;letter-spacing:-2px;font-variant-numeric:tabular-nums;padding:30px 0;color:var(--gold)}
+@keyframes pop{50%{transform:scale(1.14)}}@keyframes slide{from{transform:translateY(10px);opacity:.4}}
+@media(prefers-reduced-motion:no-preference){.slide,dialog[open]{animation:slide .24s ease-out}.land circle{animation:rise .65s ease-out}@keyframes rise{from{transform:translateY(9px)}}}
+@media(max-width:355px){body{padding-inline:11px}section{padding:13px}.ring b{width:62px;height:62px}nav button{padding:8px 5px}}
 </style>
 <header><span><b><svg viewBox="0 0 24 24"><path d="M3 7v13l9-4 9 4V7M6 6l5 5 8-9"/></svg></b>Daymark</span><button aria-label="Daily reminders" onclick="remind()"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0114 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0"/></svg></button></header>
 <main id="view"></main><nav id="bar"></nav><dialog id="modal"></dialog><div hidden id="notice" role="alert" onclick="this.hidden=true"></div>
@@ -25,27 +57,70 @@ function save(){try{localStorage.daymark=JSON.stringify(state)}catch{toast('Stor
 save()
 function go(i){page=i;if(!i)day=today();render();scrollTo(0,0)}
 function change(n){day=shift(day,n);render()}
-function list(arr){return arr.slice().sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time)).map(t=>{let i=tasks.indexOf(t);return '<article><button aria-label="Toggle completion" class="check '+(t.done?'yes':'')+'" onclick="tasks['+i+'].done=!tasks['+i+'].done;save();render()">'+(t.done?'✓':'')+'</button><button class=grow onclick="edit('+i+')"><span class=tag style="background:'+colors[Math.max(0,subjects.indexOf(t.c))%6]+'">'+esc(t.c)+'</span><br><span class="'+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+(page||t.day!=day?fmt(t.day,{month:'short',day:'numeric'})+' · ':'')+t.time+' · '+t.mins+' min</small></button><button aria-label="Edit task" onclick="edit('+i+')">›</button></article>'}).join('')||'<p>No sessions planned. Tap + to schedule one.</p>'}
+function list(arr){return arr.slice().sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time)).map(t=>{let i=tasks.indexOf(t);return '<article><button aria-label="Toggle completion" class="check '+(t.done?'yes':'')+'" onclick="toggle('+i+')">'+(t.done?'✓':'')+'</button><button class=grow onclick="edit('+i+')"><span class=tag style="--tone:'+colors[Math.max(0,subjects.indexOf(t.c))%6]+'">'+esc(t.c)+'</span><br><span class="'+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+(page||t.day!=day?fmt(t.day,{month:'short',day:'numeric'})+' · ':'')+t.time+' · '+t.mins+' min</small></button>'+(t.done?'':'<button class=play aria-label="Start timer" onclick="focusTask('+i+')"><svg viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg></button>')+'</article>'}).join('')||'<p>No sessions planned. Tap + to schedule one.</p>'}
+let lastView=''
 function render(){
+let prev=document.querySelector('.ring'),old=prev&&prev.style.getPropertyValue('--p')
+
 bar.innerHTML=['Today','Syllabus','Agenda'].map((s,i)=>'<button class="'+(page==i?'active':'')+'" onclick="go('+i+')"><svg viewBox="0 0 24 24"><path d="'+['M3 10L12 3 21 10V21H3Z M9 21V14H15V21','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21','M3 5H21V21H3Z M3 10H21M8 3V7M16 3V7'][i]+'"/></svg>'+s+'</button>').join('')+'<button aria-label="Add task" class=add onclick="edit()">+</button>'
 let a=page?tasks:tasks.filter(t=>t.day==day),done=a.filter(t=>t.done),sum=x=>x.reduce((s,t)=>s+t.mins,0),pct=Math.round(done.length*100/(a.length||1)),open=[...view.querySelectorAll('details')].map(d=>d.open)
 let h='<h1>'+['Daily plan','Syllabus','Agenda'][page]+'</h1>'
 if(!page){let start=shift(day,-((date(day).getDay()+6)%7))
-h+='<div class=row><button aria-label="Previous week" onclick="change(-7)">‹</button><button onclick="go(0)">'+fmt(day,{month:'long',year:'numeric'})+' · Today ↗</button><button aria-label="Next week" onclick="change(7)">›</button></div><div class=week>'+Array.from({length:7},(_,i)=>{let s=shift(start,i);return '<button class="'+(s==day?'active':'')+'" onclick="change('+(i-(date(day).getDay()+6)%7)+')"><small>'+fmt(s,{weekday:'short'})+'</small>'+date(s).getDate()+'<i style="background:'+(tasks.some(t=>t.day==s)?s==day?'#dafa94':'#75a58a':'transparent')+'"></i></button>'}).join('')+'</div>'}
-h+='<section><div>'+(page?'Overall progress':day==today()?'Today’s progress':fmt(day,{weekday:'long',day:'numeric',month:'short'}))+'<strong>'+done.length+' / '+a.length+' tasks</strong><small>'+sum(done)+' of '+sum(a)+' min completed</small></div><div class=ring style="--p:'+pct+'%"><b>'+pct+'%</b></div></section>'
+h+='<div class=row><button aria-label="Previous week" onclick="change(-7)">‹</button><button onclick="go(0)">'+fmt(day,{month:'long',year:'numeric'})+' · Today ↗</button><button aria-label="Next week" onclick="change(7)">›</button></div><div class=week>'+Array.from({length:7},(_,i)=>{let s=shift(start,i);return '<button class="'+(s==day?'active':'')+'" onclick="change('+(i-(date(day).getDay()+6)%7)+')"><small>'+fmt(s,{weekday:'short'})+'</small>'+date(s).getDate()+'<i style="background:'+(tasks.some(t=>t.day==s)?s==day?'#352c25':'#ffc698':'transparent')+'"></i></button>'}).join('')+'</div>'}
+h+='<section><svg class=land viewBox="0 0 380 168" preserveAspectRatio="none" aria-hidden="true"><circle cx="239" cy="71" r="38" fill="#ffdb9e"/><path fill="#a36760" d="M0 130L90 104 157 113 218 89 237 93 310 63 380 70V168H0Z"/><path fill="#644456" d="M0 132L100 123 147 136 241 108 260 111 350 82 380 87V168H0Z"/><path fill="#392f43" d="M0 137Q90 168 199 136T380 112V168H0Z"/><path fill="#282638" d="M0 150Q190 180 380 121V168H0Z"/></svg><div>'+(page?'Overall progress':day==today()?'Today’s progress':fmt(day,{weekday:'long',day:'numeric',month:'short'}))+'<strong>'+done.length+' / '+a.length+' tasks</strong><small>'+sum(done)+' of '+sum(a)+' min completed</small></div><div class=ring style="--p:'+pct+'%"><b>'+pct+'%</b></div></section>'
 if(page==1)h+='<h2>Subjects</h2>'+[...new Set(tasks.map(t=>t.c))].map((c,i)=>{let x=a.filter(t=>t.c==c),n=x.filter(t=>t.done).length;return '<details '+(open[i]?'open':'')+'><summary>'+esc(c)+' · '+n+'/'+x.length+'<progress value="'+n+'" max="'+x.length+'"></progress></summary>'+list(x)+'</details>'}).join('')+'<p>Add a subject by typing its name when creating a task.</p>'
 else if(page==2)h+=['Overdue','Upcoming','Completed'].map((s,i)=>'<h2>'+s+'</h2>'+list(tasks.filter(t=>(t.done?2:t.day<today()?0:1)==i))).join('')
 else h+='<div class=row><h2>Study sessions</h2><small>'+ (sum(a)-sum(done))+' min left</small></div>'+list(a)
-view.innerHTML=h}
+view.innerHTML=h
+let ring=document.querySelector('.ring')
+if(lastView===page+day&&old){ring.style.setProperty('--p',old);ring.offsetWidth;ring.style.setProperty('--p',pct+'%')}
+if(lastView!==page+day){view.classList.remove('slide');view.offsetWidth;view.classList.add('slide')}
+lastView=page+day
+}
 function popup(title,body){modal.innerHTML='<div class=row><h2>'+title+'</h2><button aria-label="Close" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
 function edit(i=-1){let t=tasks[i]||{title:'',c:'',day:page?today():day,time:'18:00',mins:20}
-popup(i<0?'New task':'Edit task','<form id=entry><label>Task<input name=title required maxlength=120 value="'+esc(t.title)+'"></label><label>Subject<input name=c required maxlength=60 list=courses value="'+esc(t.c)+'"></label><datalist id=courses>'+[...new Set([...subjects,...tasks.map(t=>t.c)])].map(s=>'<option value="'+esc(s)+'">').join('')+'</datalist><label>Date<input type=date name=day required value="'+t.day+'"></label><div class=row><label>Start<input name=time type=time required value="'+t.time+'"></label><label>Minutes<input name=mins type=number min=1 max=1440 required value="'+t.mins+'"></label></div><div class=row>'+(i<0?'':'<button type=button style="color:#a53939" onclick="if(confirm(\'Delete this task?\')){tasks.splice('+i+',1);save();modal.close();render()}">Delete</button>')+'<button class=primary>Save task</button></div></form>')
+popup(i<0?'New task':'Edit task','<form id=entry><label>Task<input name=title required maxlength=120 value="'+esc(t.title)+'"></label><label>Subject<input name=c required maxlength=60 list=courses value="'+esc(t.c)+'"></label><datalist id=courses>'+[...new Set([...subjects,...tasks.map(t=>t.c)])].map(s=>'<option value="'+esc(s)+'">').join('')+'</datalist><label>Date<input type=date name=day required value="'+t.day+'"></label><div class=row><label>Start<input name=time type=time required value="'+t.time+'"></label><label>Minutes<input name=mins type=number min=1 max=1440 required value="'+t.mins+'"></label></div><div class=row>'+(i<0?'':'<button type=button style="color:#ffaaa6" onclick="if(confirm(\'Delete this task?\')){tasks.splice('+i+',1);save();modal.close();render()}">Delete</button>')+'<button class=primary>Save task</button></div></form>')
 entry.onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));if(!v.title.trim()||!v.c.trim())return alert('Enter a task and subject.');v.mins=+v.mins;v.c=v.c.trim();v.done=!!t.done;if(i<0)tasks.push(v);else tasks[i]=v;day=v.day;save();modal.close();render()}}
-function remind(){popup('Daily reminder','<p>Choose a local time for your daily study check-in. In-app alerts work while this page is open.</p><label>Every day at<input id=clock type=time value="'+state.alarm+'"></label><button class=primary onclick="enable()">Save reminder</button><button onclick="state.enabled=false;save();modal.close();toast(\'In-app reminder off\')">Turn off</button><p>In-app reminder is '+(state.enabled?'on at '+state.alarm:'off')+'.</p><h2>Phone notifications</h2><p>Save a repeating calendar event and enable its notification for alerts when Daymark is closed. Manage or delete it in your calendar. Saving again may create a duplicate.</p><a id=cal target=_blank rel=noopener>Open Google Calendar ↗</a><br><br><button onclick="ics()">Download calendar file (.ics)</button>');clock.oninput=calendar;calendar()}
-function enable(){if(!clock.value)return;state.alarm=clock.value;state.enabled=true;save();modal.close();toast('Daily in-app reminder saved for '+state.alarm)}
-function stamp(d){return iso(d).replaceAll('-','')+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
-function calendar(){if(!clock.value)return;let d=new Date(today()+'T'+clock.value);if(d<new Date())d.setDate(d.getDate()+1);let dates=stamp(d)+'/'+stamp(new Date(+d+600000));cal.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Daymark+study+check-in&dates='+dates+'&recur=RRULE%3AFREQ%3DDAILY';return dates.split('/')}
-function ics(){if(!clock.value)return;let [a,b]=calendar(),link=document.createElement('a');link.download='Daymark.ics';link.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daymark//Study//EN','BEGIN:VEVENT','UID:'+a+'@daymark.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+a,'DTEND:'+b,'RRULE:FREQ=DAILY','SUMMARY:Daymark study check-in','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Review your study tasks','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}));link.click()}
-function tick(){let now=new Date(),key=today()+state.alarm;if(state.enabled&&state.last!=key&&now.toTimeString().slice(0,5)>=state.alarm){state.last=key;save();toast('Study check-in · '+tasks.filter(t=>!t.done&&t.day==today()).length+' tasks left today')}}
-render();tick();setInterval(tick,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
+const device=window.Device
+function syncBell(){
+ let m=device?device.minute():-1
+ if(device){state.enabled=m>=0;if(m>=0)state.alarm=pad(Math.floor(m/60))+':'+pad(m%60)}
+ document.querySelector('header button').classList.toggle('on',state.enabled&&(!device||device.allowed()))
+ if(document.getElementById('statusLine'))statusLine.textContent=device&&!device.allowed()?'Notifications need permission.':state.enabled?'Daily at '+state.alarm:'Reminder off'
+}
+function remind(){
+ syncBell()
+ popup('Daily reminder','<p id=statusLine></p><label>Local time<input id=clock type=time value="'+state.alarm+'"></label><div class=row><button class=primary onclick="enable()">Save reminder</button><button onclick="disableAlarm()">Turn off</button></div>'+(device?'<p>Daymark sends a notification even when closed. Android may delay delivery to save battery.</p><button onclick="Device.save(-2)">Send test alert</button><button onclick="Device.settings()">App settings ↗</button>':'<p>Browser reminders work while this page is open. The Android app supports background notifications.</p>'))
+ syncBell()
+}
+function enable(){
+ if(!clock.value)return
+ let [h,m]=clock.value.split(':').map(Number)
+ if(device)device.save(h*60+m)
+ else{state.alarm=clock.value;state.enabled=true;save();result(h*60+m)}
+}
+function disableAlarm(){if(device)device.save(-1);else{state.enabled=false;save();result(-1)}}
+function result(m){
+ syncBell()
+ if(m===-3){statusLine.textContent='Allow notifications in App settings, then save again.';return}
+ if(m===-2){statusLine.textContent='Test sent. Check your notifications.';return}
+ modal.close();toast(m<0?'Reminder off':'Daily reminder saved for '+state.alarm)
+}
+function tick(){
+ let now=new Date(),key=today()+state.alarm
+ if(!device&&state.enabled&&state.last!==key&&now.toTimeString().slice(0,5)>=state.alarm){
+ state.last=key;save();toast('Study check-in · '+tasks.filter(t=>!t.done&&t.day==today()).length+' tasks left today')}
+}
+function focusTask(i){
+ let t=tasks[i],left=t.mins*60000,end=Date.now()+left
+ popup('Focus session','<p style="overflow-wrap:anywhere">'+esc(t.title)+'</p><div id=dial></div><div class=row><button id=pause>Pause</button><button class=primary id=finish>Mark complete</button></div><small>Closing this timer ends the session.</small>')
+ function draw(){if(end)left=Math.max(0,end-Date.now());let s=Math.ceil(left/1000);dial.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s){pause.disabled=true;pause.textContent='Time’s up'}}
+ pause.onclick=()=>{draw();end=end?0:Date.now()+left;pause.textContent=end?'Pause':'Resume'}
+ finish.onclick=()=>{modal.close();toggle(i)}
+ draw();let handle=setInterval(draw,300);modal.onclose=()=>{clearInterval(handle);modal.onclose=null}
+}
+function toggle(i){tasks[i].done=!tasks[i].done;save();render()}
+let current=today()
+function refresh(){if(current!==today()){if(day===current)day=today();current=today();render()}tick()}
+render();syncBell();refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncBell();refresh()}})
 </script></html>

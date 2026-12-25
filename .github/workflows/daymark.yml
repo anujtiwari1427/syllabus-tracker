@@ -3,78 +3,71 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/daymark.yml']
+    paths: ['.github/workflows/daymark.yml','daymark/android/**','daymark/index.html']
 permissions:
   contents: write
+concurrency: daymark-release
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package offline planner
+      - name: Mobile browser smoke test
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          NODE_PATH="$RUNNER_TEMP/node_modules" node "$GITHUB_WORKSPACE/daymark/android/test.cjs"
+      - name: Package Daymark
         shell: bash
         run: |
-          set -eu
+          set -euo pipefail
           B="$ANDROID_HOME/build-tools/35.0.0"
           A="$ANDROID_HOME/platforms/android-35/android.jar"
           if [ ! -f "$A" ] || [ ! -x "$B/d8" ]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'; fi
           cd "$RUNNER_TEMP"
-          mkdir assets classes
-          sed 's@<button onclick="ics()">Download calendar file (.ics)</button>@@;s@target=_blank@@' "$GITHUB_WORKSPACE/daymark/index.html" > assets/index.html
-          cat > AndroidManifest.xml <<'EOF'
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="in.daymark.study" android:versionCode="1" android:versionName="1.0">
-            <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
-            <application android:label="Daymark" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
-              <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
-                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
-              </activity>
-            </application>
-          </manifest>
-          EOF
-          cat > Main.java <<'EOF'
-          package in.daymark.study;
-          import android.webkit.*;
-          import android.content.*;
-          import android.net.Uri;
-          public class Main extends android.app.Activity {
-            public void onCreate(android.os.Bundle b){
-              super.onCreate(b);
-              getWindow().setStatusBarColor(0xff204c3c);
-              WebView w=new WebView(this);
-              w.getSettings().setJavaScriptEnabled(true);
-              w.getSettings().setDomStorageEnabled(true);
-              w.getSettings().setAllowFileAccess(false);
-              w.getSettings().setAllowContentAccess(false);
-              w.setWebChromeClient(new WebChromeClient());
-              w.setWebViewClient(new WebViewClient(){
-                public boolean shouldOverrideUrlLoading(WebView v,String u){
-                  if(u.startsWith("https://calendar.google.com/")){
-                    try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}
-                    catch(ActivityNotFoundException e){android.widget.Toast.makeText(Main.this,"Install a browser to open Calendar",1).show();}
-                  }
-                  return true;
-                }
-              });
-              setContentView(w);
-              w.loadUrl("file:///android_asset/index.html");
-            }
-          }
-          EOF
-          javac -source 8 -target 8 -classpath "$A" -d classes Main.java
-          "$B/d8" --min-api 23 --lib "$A" classes/in/daymark/study/*.class
-          "$B/aapt" package -f -M AndroidManifest.xml -I "$A" -A assets -F base.apk
+          mkdir -p build/assets build/classes build/gen
+          cd build
+          cp -r "$GITHUB_WORKSPACE/daymark/android/." .
+          cp "$GITHUB_WORKSPACE/daymark/index.html" assets/
+          "$B/aapt" package -f -M AndroidManifest.xml -I "$A" -S res -A assets -J gen -F base.apk
+          javac -source 8 -target 8 -classpath "$A" -d classes *.java gen/in/daymark/planner/R.java
+          "$B/d8" --min-api 23 --lib "$A" classes/in/daymark/planner/*.class
           "$B/aapt" add base.apk classes.dex
           "$B/zipalign" -f 4 base.apk aligned.apk
-          keytool -genkeypair -keystore "$RUNNER_TEMP/app.jks" -storepass android -keypass android -alias daymark -keyalg RSA -validity 10000 -dname CN=Daymark
-          "$B/apksigner" sign --ks "$RUNNER_TEMP/app.jks" --ks-pass pass:android --out Daymark.apk aligned.apk
-          "$B/apksigner" verify --verbose Daymark.apk
+      - name: Sign, verify and publish
+        shell: bash
+        env:
+          KEY_B64: ${{ secrets.DAYMARK_KEYSTORE }}
+          KEY_PASS: ${{ secrets.DAYMARK_PASSWORD }}
+        run: |
+          set -euo pipefail
+          B="$ANDROID_HOME/build-tools/35.0.0"
+          DEST="$GITHUB_WORKSPACE/daymark/download"
+          mkdir -p "$DEST"
+          cd "$RUNNER_TEMP/build"
+          umask 077
+          if [ -n "$KEY_B64" ]; then
+            echo "$KEY_B64" | base64 -d > daymark.p12
+          elif [ ! -e "$DEST/signer.sha256" ]; then
+            export KEY_PASS="$(openssl rand -hex 32)"
+            keytool -genkeypair -storetype PKCS12 -keystore daymark.p12 -storepass:env KEY_PASS -alias daymark -keyalg RSA -keysize 3072 -validity 10000 -dname CN=Daymark
+            printf '%s' "$KEY_PASS" > password
+            tar cf - daymark.p12 password | openssl cms -encrypt -binary -aes-256-cbc -outform DER -out "$DEST/signing.cms" backup.crt
+          else
+            echo 'Configure DAYMARK_KEYSTORE and DAYMARK_PASSWORD for updates.'; exit 1
+          fi
+          "$B/apksigner" sign --ks daymark.p12 --ks-pass env:KEY_PASS --out Daymark.apk aligned.apk
+          "$B/apksigner" verify --verbose --print-certs Daymark.apk | tee verify.log
+          grep 'certificate SHA-256 digest:' verify.log > signer
+          if [ -e "$DEST/signer.sha256" ]; then cmp signer "$DEST/signer.sha256"; fi
           "$B/aapt" dump badging Daymark.apk | grep launchable-activity
+          "$B/aapt" dump xmltree Daymark.apk AndroidManifest.xml | grep -E 'POST_NOTIFICATIONS|BOOT_COMPLETED|Reminder'
           sha256sum Daymark.apk
+          cp signer "$DEST/signer.sha256"
+          cp Daymark.apk "$DEST/Daymark.apk"
           cd "$GITHUB_WORKSPACE"
-          mkdir -p daymark/download
-          cp "$RUNNER_TEMP/Daymark.apk" daymark/download/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f daymark/download/Daymark.apk
-          git commit -m 'Publish signed Daymark Android APK'
+          git add -f daymark/download/{Daymark.apk,signer.sha256,signing.cms}
+          git commit -m 'Publish signed Daymark 2 APK with native study reminders'
           git push origin HEAD:main
