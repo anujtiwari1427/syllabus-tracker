@@ -1,10 +1,18 @@
-## [Download Daymark for Android (.apk)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/download/Daymark.apk)
+## [Download Daymark 2 for Android (.apk)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/download/Daymark.apk)
 
-Open the APK on Android 6 or newer to install. For alerts while the app is closed, tap the bell and save the recurring event in Google Calendar. This build uses a one-time signing key. Future builds may require uninstalling this version, which clears local progress.
+Android 6+ · Offline planner · Daily Android notifications · Focus timer
 
-## [Download Daymark (HTML)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/index.html)
+Daymark 2 installs alongside the original because the original signing key was temporary. Keep the original app to retain its local tasks. Data does not transfer automatically.
 
-Save `index.html` and open it in your browser. On Android, if you see source code, long-press the download link and choose **Download link**.
+**Set a daily reminder**
+
+1. Open Daymark 2, tap the bell, choose a time and tap **Save reminder**.
+2. Allow notifications if prompted. Use **Send test alert** to check delivery.
+3. Tap a notification to open your planner. Android may delay alarms to conserve battery. Reopen the app after a force stop and save the reminder again.
+
+Daymark 2 does not use Google Calendar. Delete any old repeating Daymark calendar event separately to avoid duplicate alerts.
+
+[Browser version](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/index.html) · Browser reminders require the page to stay open.
 
 ---
 
