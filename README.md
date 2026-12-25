@@ -1,16 +1,10 @@
-## [Download Daymark 2 for Android (.apk)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/download/Daymark.apk)
+## [Download Daymark Tasks 3.0 for Android (.apk)](https://raw.githubusercontent.com/anujtiwari1427/syllabus-tracker/main/daymark/download/Daymark.apk)
 
-Android 6+ · Offline planner · Daily Android notifications · Focus timer
+Install over Daymark 2 to retain local data. Existing items appear in **Study**. Open an item and change **Show in** to **My tasks** to move it. New installations start empty.
 
-Daymark 2 installs alongside the original because the original signing key was temporary. Keep the original app to retain its local tasks. Data does not transfer automatically.
-
-**Set a daily reminder**
-
-1. Open Daymark 2, tap the bell, choose a time and tap **Save reminder**.
-2. Allow notifications if prompted. Use **Send test alert** to check delivery.
-3. Tap a notification to open your planner. Android may delay alarms to conserve battery. Reopen the app after a force stop and save the reminder again.
-
-Daymark 2 does not use Google Calendar. Delete any old repeating Daymark calendar event separately to avoid duplicate alerts.
+- Type a task and tap **+**. Tap **•••** for notes, list, priority and an optional due date or time.
+- **Today** includes overdue items. **Starred** shows important tasks. Check off tasks and reopen them from **Done**.
+- Tap the bell to set one daily Android reminder. Allow notifications and use **Send test alert**. Due times sort tasks without scheduling separate alarms.
 
 [Browser version](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/index.html) · Browser reminders require the page to stay open.
 
