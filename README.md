@@ -1,7 +1,9 @@
-## [Download Daymark Tasks 3.0 for Android (.apk)](https://raw.githubusercontent.com/anujtiwari1427/syllabus-tracker/main/daymark/download/Daymark.apk)
+## [Download Daymark Tasks 4.0 for Android (.apk)](https://raw.githubusercontent.com/anujtiwari1427/syllabus-tracker/main/daymark/download/Daymark.apk)
 
-Install over Daymark 2 to retain local data. Existing items appear in **Study**. Open an item and change **Show in** to **My tasks** to move it. New installations start empty.
+Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework appears in **Study**. Open an item and change **Show in** to **My tasks** to move it. New installations start empty.
 
+- **Calendar** shows completed / due counts and a dot on days with completed focus sessions. Select a day to view or add tasks and check the number of days from today.
+- **Pomodoro** starts at 25 minutes or uses the selected task’s focus duration. Start each interval manually. Breaks last 5 minutes, or 15 after four completed focus intervals. The timer catches up on reopening, without a background timer alarm.
 - Type a task and tap **+**. Tap **•••** for notes, list, priority and an optional due date or time.
 - **Today** includes overdue items. **Starred** shows important tasks. Check off tasks and reopen them from **Done**.
 - Tap the bell to set one daily Android reminder. Allow notifications and use **Send test alert**. Due times sort tasks without scheduling separate alarms.
