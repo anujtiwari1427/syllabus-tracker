@@ -51,9 +51,32 @@ nav button{padding:10px 4px;font-size:12px}nav .add{font-size:23px}
 .row h2{margin:16px 0 7px}.grow small{overflow-wrap:anywhere}
 dialog{padding:18px}dialog form .row{margin-top:8px}#urgent{width:auto;accent-color:var(--gold)}
 @media(prefers-reduced-motion:no-preference){article{animation:slide .18s ease-out}}
+#tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#tools button{display:flex;justify-content:center;align-items:center;gap:7px;background:#24262c;border:1px solid #383b43;font-size:14px;padding:12px 4px}
+#tools svg{width:18px;color:var(--gold)}#tools .chosen{border-color:var(--gold);color:var(--gold)}
+#month{background:#202227;padding:12px 9px;border-radius:20px;margin-top:12px}
+#month .row button{color:var(--gold);min-width:42px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.grid button{font-size:14px;padding:6px 0;border-radius:12px;min-height:48px;border:1px solid transparent}
+.grid small{font-size:10px;margin:0;min-height:15px}
+.grid .now{border-color:#ffc69888}.grid .active small{color:#423028}.grid .all{color:#9fdfc6}
+.grid>small{padding-bottom:6px}
+#month p{margin:8px 6px 0;font-size:12px}
+#orbit{width:min(64vw,240px);aspect-ratio:1;margin:18px auto;display:grid;place-items:center;position:relative}
+#orbit svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke-width:5}
+#sweep{stroke:var(--gold);transition:stroke-dashoffset .28s linear}
+#orbit.running:before{content:"";position:absolute;inset:10%;background:#ffc69812;border-radius:100%;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.1);background:#ffc69823}}
+#orbit strong{font-size:clamp(32px,11vw,46px);letter-spacing:-2px;font-variant-numeric:tabular-nums}
+#pom{text-align:center;overflow-wrap:anywhere}#pom select{margin:0}#pom .primary{flex:1}
+#pom .row{gap:6px}#pom button{font-size:14px}
+#rounds{display:flex;justify-content:center;gap:7px;margin:12px}
+#rounds i{width:24px;height:5px;border-radius:6px;background:#44464c}
+#rounds i.lit{background:var(--gold)}
+@media(prefers-reduced-motion:reduce){#orbit.running:before{animation:none}}
 </style>
 <header><span><b><svg viewBox="0 0 24 24"><path d="M3 7v13l9-4 9 4V7M6 6l5 5 8-9"/></svg></b>Daymark</span><button aria-label="Daily reminders" onclick="remind()"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0114 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0"/></svg></button></header>
-<main id="view"></main><nav id="bar"></nav><dialog id="modal"></dialog><div hidden id="notice" role="alert" onclick="this.hidden=true"></div>
+<div id=tools><button id=calTab onclick="day=today();go(5)"><svg viewBox="0 0 24 24"><path d="M3 5H21V21H3Z M3 10H21M8 3V7M16 3V7"/></svg>Calendar</button><button id=pomTab onclick="focusTask()"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2H15M12 2V6M12 14L16 10"/></svg><span id=pomLabel>Pomodoro</span></button></div><main id="view"></main><nav id="bar"></nav><dialog id="modal"></dialog><div hidden id="notice" role="alert" onclick="this.hidden=true"></div>
 <script>
 const pad=n=>String(n).padStart(2,'0'),iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),today=()=>iso(new Date()),date=s=>new Date(s+'T12:00'),shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)},esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=(s,o)=>date(s).toLocaleDateString('en-US',o)
 let day=today(),page=0,state
@@ -76,38 +99,44 @@ function render(){
  (searching?'<input id=query placeholder="Search tasks, lists or notes" oninput="draw()">':'<section><svg class=land viewBox="0 0 380 168" preserveAspectRatio="none" aria-hidden="true"><circle cx="239" cy="71" r="38" fill="#ffdb9e"/><path fill="#a36760" d="M0 130L90 104 157 113 218 89 237 93 310 63 380 70V168H0Z"/><path fill="#644456" d="M0 132L100 123 147 136 241 108 260 111 350 82 380 87V168H0Z"/><path fill="#392f43" d="M0 137Q90 168 199 136T380 112V168H0Z"/><path fill="#282638" d="M0 150Q190 180 380 121V168H0Z"/></svg><div>'+fmt(today(),{weekday:"long",month:"short",day:"numeric"})+'<strong>'+(visible.length-complete)+' open</strong><small>'+complete+' of '+visible.length+' completed</small></div><div class=ring style="--p:'+pct+'%"><b>'+pct+'%</b></div></section>')+
  (page===3?'':'<form id=quick><input id=titleBox placeholder="Add a task…" maxlength=160 required aria-label="Quick task"><button class=opts type=button aria-label="Set task details" onclick="edit()">•••</button><button aria-label="Add task">+</button></form>')+
  '<div id=filters>'+['',...categories].map((c,i)=>'<button class="'+(group===c?'active':'')+'" data-i="'+i+'">'+esc(c||'All lists')+'</button>').join('')+'</div><div id=rows></div>'
- filters.onclick=e=>{if(e.target.tagName==='BUTTON'){group=categories[+e.target.dataset.i-1]||'';filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));draw()}}
+ calTab.classList.toggle('chosen',page===5)
+ if(page===5){
+ let quickForm=document.getElementById('quick')
+ view.innerHTML='<div class=row><h1>Calendar</h1><button onclick="pick(today())">Today</button></div><div id=month></div><div id=rows></div>'
+ view.insertBefore(quickForm,rows);calendarGrid()
+ }
+ if(page!==5)filters.onclick=e=>{if(e.target.tagName==='BUTTON'){group=categories[+e.target.dataset.i-1]||'';filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));draw()}}
  let q=document.getElementById('quick')
  if(q)q.onsubmit=e=>{e.preventDefault();let t=fresh();if(!t.title)return;tasks.push(t);save();render();titleBox.focus()}
  bar.innerHTML=['Tasks','Today','Starred','Done','Study'].map((name,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')"><svg viewBox="0 0 24 24"><path d="'+['M4 5H5M4 12H5M4 19H5M10 5H21M10 12H21M10 19H21','M3 5H21V21H3Z M3 10H21M8 3V7M16 3V7','M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z','M4 12L10 18L21 5','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'][i]+'"/></svg>'+name+'</button>').join('')
  draw()
 }
-function fresh(){return {title:(document.getElementById('titleBox')?.value||'').trim(),day:page===1?today():'',time:'',c:group||'Personal',mins:25,star:page===2,study:page===4,done:false}}
+function fresh(){return {title:(document.getElementById('titleBox')?.value||'').trim(),day:page===5?day:page===1?today():'',time:'',c:group||'Personal',mins:25,star:page===2,study:page===4,done:false}}
 function draw(){
  let term=(document.getElementById('query')?.value||'').toLowerCase()
- let a=tasks.filter(t=>!!t.study===(page===4)&&(!group||group===t.c)&&[t.title,t.c,t.notes||''].join(' ').toLowerCase().includes(term)&&(page===4|| (page===3?t.done:!t.done&&(page===0||page===1&&t.day&&t.day<=today()||page===2&&t.star))))
+ let a=page===5?tasks.filter(t=>t.day===day):tasks.filter(t=>!!t.study===(page===4)&&(!group||group===t.c)&&[t.title,t.c,t.notes||''].join(' ').toLowerCase().includes(term)&&(page===4|| (page===3?t.done:!t.done&&(page===0||page===1&&t.day&&t.day<=today()||page===2&&t.star))))
  const key=t=>(t.day||'9999-99-99')+(t.time||'99:99')
  a.sort((x,y)=>Number(x.done)-Number(y.done)||key(x).localeCompare(key(y))||Number(!!y.star)-Number(!!x.star))
  let html='',last=''
  for(let t of a){
   let i=tasks.indexOf(t),late=t.day&&t.day<today()&&!t.done
-  let name=t.done?'Completed':late?'Overdue':!t.day?'No due date':t.day===today()?'Today':t.day===shift(today(),1)?'Tomorrow':'Upcoming'
+  let name=page===5?(t.done?'Completed':'Scheduled'):t.done?'Completed':late?'Overdue':!t.day?'No due date':t.day===today()?'Today':t.day===shift(today(),1)?'Tomorrow':'Upcoming'
   if(last!==name){html+='<div class=row><h2 class="'+(late?'late':'')+'">'+name+'</h2></div>';last=name}
   let meta=[t.c,t.day?fmt(t.day,{day:'numeric',month:'short',...(t.day.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})}):'',t.time,t.notes?'Note':''].filter(Boolean).map(esc).join(' · ')
   html+='<article><button aria-label="'+(t.done?'Reopen':'Complete')+'" class="check '+(t.done?'yes':'')+'" onclick="toggle('+i+')">'+(t.done?'✓':'')+'</button><button class=grow onclick="edit('+i+')"><span class="'+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+meta+'</small></button><button aria-label="Important" aria-pressed="'+!!t.star+'" class="star '+(t.star?'hot':'')+'" onclick="tasks['+i+'].star=!tasks['+i+'].star;save();render()">'+(t.star?'★':'☆')+'</button></article>'
  }
- rows.innerHTML=html||'<div id=empty><svg viewBox="0 0 24 24"><path d="M19 12V21H3V5H13M7 11L11 15L22 3"/></svg><b>'+(term?'No matching tasks':['Your list is clear','Nothing due today','No starred tasks','No completed tasks','No study tasks'][page])+'</b><p>'+(term?'Try another search.':['Type a task above or tap ••• for details.','Add a task here to schedule it for today.','Tap a star to keep a task here.','Check a task off to see it here.','Keep coursework separate from your daily tasks.'][page])+'</p></div>'
+ rows.innerHTML=html||'<div id=empty><svg viewBox="0 0 24 24"><path d="M19 12V21H3V5H13M7 11L11 15L22 3"/></svg><b>'+(term?'No matching tasks':['Your list is clear','Nothing due today','No starred tasks','No completed tasks','No study tasks','No tasks due'][page])+'</b><p>'+(term?'Try another search.':['Type a task above or tap ••• for details.','Add a task here to schedule it for today.','Tap a star to keep a task here.','Check a task off to see it here.','Keep coursework separate from your daily tasks.','Add a task for the selected date.'][page])+'</p></div>'
 }
 function edit(i=-1){
  let t=tasks[i]||fresh()
- popup(i<0?'New task':'Task details','<form id=entry><label>Task<input name=title maxlength=160 required value="'+esc(t.title)+'"></label><label>List<input name=c list=choices maxlength=48 value="'+esc(t.c)+'"></label><datalist id=choices>'+[...new Set(['Personal','Work','Shopping',...tasks.map(x=>x.c)])].map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><div class=row><label>Due date<input type=date name=day value="'+t.day+'"></label><label>Due time<input type=time name=time value="'+t.time+'"></label></div><label>Notes<textarea name=notes maxlength=2000>'+esc(t.notes||'')+'</textarea></label><div class=row><label><input type=checkbox id=urgent name=star '+(t.star?'checked':'')+'> Important</label><label>Focus minutes<input type=number name=mins min=1 max=1440 required value="'+t.mins+'"></label></div><label>Show in<select name=area><option>My tasks</option><option '+(t.study?'selected':'')+'>Study</option></select></label><small>Due times sort tasks. Use the bell for a daily notification.</small><div class=row>'+(i<0?'':'<button type=button style="color:#ffaca1" id=del>Delete</button>')+'<button class=primary>Save task</button></div></form>'+(i>=0&&!t.done?'<button onclick="modal.close();setTimeout(()=>focusTask('+i+'),50)">▷ Start focus timer</button>':''))
- if(i>=0)del.onclick=()=>{if(confirm('Delete this task?')){tasks.splice(i,1);save();modal.close();render()}}
+ popup(i<0?'New task':'Task details','<form id=entry><label>Task<input name=title maxlength=160 required value="'+esc(t.title)+'"></label><label>List<input name=c list=choices maxlength=48 value="'+esc(t.c)+'"></label><datalist id=choices>'+[...new Set(['Personal','Work','Shopping',...tasks.map(x=>x.c)])].map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><div class=row><label>Due date<input type=date name=day value="'+t.day+'"></label><label>Due time<input type=time name=time value="'+t.time+'"></label></div><label>Notes<textarea name=notes maxlength=2000>'+esc(t.notes||'')+'</textarea></label><div class=row><label><input type=checkbox id=urgent name=star '+(t.star?'checked':'')+'> Important</label><label>Focus minutes<input type=number name=mins min=1 max=1440 required value="'+t.mins+'"></label></div><label>Show in<select name=area><option>My tasks</option><option '+(t.study?'selected':'')+'>Study</option></select></label><small>Due times sort tasks. Use the bell for a daily notification.</small><div class=row>'+(i<0?'':'<button type=button style="color:#ffaca1" id=del>Delete</button>')+'<button class=primary>Save task</button></div></form>'+(i>=0&&!t.done?'<button onclick="modal.close();setTimeout(()=>focusTask('+i+'),50)">▷ Open Pomodoro</button>':''))
+ if(i>=0)del.onclick=()=>{if(confirm('Delete this task?')){if(tasks[i]===linked())createPhase(0,null,pom.round%4);tasks.splice(i,1);save();modal.close();render()}}
  entry.onsubmit=e=>{
  e.preventDefault();let v=Object.fromEntries(new FormData(e.target));v.title=v.title.trim();if(!v.title)return alert('Enter a task name.')
  if(v.time&&!v.day)v.day=today()
- v.c=v.c.trim()||'Personal';v.star=!!v.star;v.mins=+v.mins;v.study=v.area==='Study';v.done=t.done;delete v.area
+ v.c=v.c.trim()||'Personal';v.star=!!v.star;v.mins=+v.mins;v.study=v.area==='Study';v.uid=taskId(t);v.done=t.done;delete v.area
  if(i<0)tasks.push(v);else tasks[i]=v
- save();modal.close();go(v.study?4:v.done?3:page===1&&v.day&&v.day<=today()?1:page===2&&v.star?2:0)
+ save();modal.close();if(page===5&&v.day){day=v.day;go(5);return}go(v.study?4:v.done?3:page===1&&v.day&&v.day<=today()?1:page===2&&v.star?2:0)
  }
 }
 const device=window.Device
@@ -140,16 +169,79 @@ function tick(){
  if(!device&&state.enabled&&state.last!==key&&now.toTimeString().slice(0,5)>=state.alarm){
  state.last=key;save();toast('Task check-in · '+tasks.filter(t=>!t.study&&!t.done&&t.day==today()).length+' tasks left today')}
 }
-function focusTask(i){
- let t=tasks[i],left=t.mins*60000,end=Date.now()+left
- popup('Focus session','<p style="overflow-wrap:anywhere">'+esc(t.title)+'</p><div id=dial></div><div class=row><button id=pause>Pause</button><button class=primary id=finish>Mark complete</button></div><small>Closing this timer ends the session.</small>')
- function draw(){if(end)left=Math.max(0,end-Date.now());let s=Math.ceil(left/1000);dial.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s){pause.disabled=true;pause.textContent='Time’s up'}}
- pause.onclick=()=>{draw();end=end?0:Date.now()+left;pause.textContent=end?'Pause':'Resume'}
- finish.onclick=()=>{modal.close();toggle(i)}
- draw();let handle=setInterval(draw,300);modal.onclose=()=>{clearInterval(handle);modal.onclose=null}
+state.counts=state.counts||{}
+let pom=state.pom||null
+function taskId(t){return t.uid||(t.uid=Date.now().toString(36)+Math.random().toString(36).slice(2))}
+function linked(){return pom&&pom.id?tasks.find(t=>t.uid===pom.id):null}
+function createPhase(mode,id,round){
+ let task=id&&tasks.find(t=>t.uid===id),minutes=mode===0?(task?task.mins:25):mode===1?5:15
+ pom=state.pom={id,mode,round,total:minutes*60000,left:minutes*60000,end:0};save()
 }
-function toggle(i){tasks[i].done=!tasks[i].done;save();render()}
+function clockText(ms){let n=Math.ceil(ms/1000);return pad(Math.floor(n/60))+':'+pad(n%60)}
+function remaining(){return pom.end?Math.max(0,pom.end-Date.now()):pom.left}
+function focusTask(i=-1){
+ pulse()
+ let id=i>=0?taskId(tasks[i]):null
+ if(!pom)createPhase(0,id,0)
+ else if(id&&id!==pom.id){
+  if((pom.end||pom.left!==pom.total)&&!confirm('Replace the current timer?'))return
+  createPhase(0,id,pom.round%4)
+ }
+ popup('Pomodoro','<div id=pom></div>');paintPom()
+}
+function paintPom(){
+ let el=document.getElementById('pom');if(!modal.open||!el)return
+ let task=linked()
+ el.innerHTML='<select id=choose aria-label="Focus task"><option value="">Independent focus</option>'+tasks.map((t,i)=>t.done?'':'<option value="'+i+'" '+(task===t?'selected':'')+'>'+esc(t.title)+'</option>').join('')+'</select><div id=orbit><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="50" stroke="#373a41"/><circle id=sweep cx="55" cy="55" r="50" pathLength="100" stroke-dasharray="100"/></svg><div><small>'+['Focus','Short break','Long break'][pom.mode]+'</small><strong id=digits></strong><small>'+stateCount(today())+' focused today</small></div></div><div id=rounds>'+[0,1,2,3].map(i=>'<i class="'+(i<pom.round?'lit':'')+'"></i>').join('')+'</div><p>'+(pom.mode?'Break ready · Next up is focus':'Round '+(pom.round+1)+' of 4 · '+(pom.round===3?15:5)+' min break next')+'</p><div class=row><button id=resetPom>Reset</button><button class=primary id=startPom></button><button id=skipPom>Skip</button></div>'+(task&&!task.done?'<button id=completePom>Mark task complete</button>':'')
+ choose.onchange=()=>{if((pom.end||pom.left!==pom.total)&&!confirm('Reset the current interval?'))return paintPom();createPhase(0,choose.value===''?null:taskId(tasks[+choose.value]),pom.round%4);paintPom()}
+ startPom.onclick=()=>{if(pom.end){pom.left=remaining();pom.end=0}else pom.end=Date.now()+pom.left;save();pulse()}
+ resetPom.onclick=()=>{createPhase(pom.mode,pom.id,pom.round);paintPom()}
+ skipPom.onclick=()=>{createPhase(pom.mode?0:1,pom.id,pom.round%4);paintPom()}
+ if(task&&!task.done)completePom.onclick=()=>{task.done=true;createPhase(0,null,pom.round%4);modal.close();render()}
+ updatePom()
+}
+function stateCount(d){return state.counts[d]||0}
+function updatePom(){
+ let text=clockText(remaining())
+ pomLabel.textContent=pom.end?text:'Pomodoro'
+ if(!modal.open||!document.getElementById('pom'))return
+ if(digits.textContent!==text)digits.textContent=text
+ orbit.classList.toggle('running',!!pom.end)
+ sweep.style.strokeDashoffset=100*(1-remaining()/pom.total)
+ sweep.style.stroke=pom.mode?'#a1e4cd':'#ffc698'
+ let label=pom.end?'Pause':pom.left<pom.total?'Resume':'Start'
+ if(startPom.textContent!==label)startPom.textContent=label
+}
+function pulse(){
+ if(!pom)return
+ if(pom.end&&Date.now()>=pom.end){
+  let focus=pom.mode===0,d=iso(new Date(pom.end))
+  if(focus)state.counts[d]=stateCount(d)+1
+  createPhase(focus?(pom.round===3?2:1):0,pom.id,focus?pom.round+1:pom.round%4)
+  if(page===5)calendarGrid()
+  if(modal.open&&document.getElementById('pom'))paintPom()
+  else toast(focus?'Focus complete · Break ready':'Break complete · Ready to focus')
+ }
+ updatePom()
+}
+function pick(d){day=d;calendarGrid();draw()}
+function monthBy(n){let d=date(day);d.setDate(1);d.setMonth(d.getMonth()+n);pick(iso(d))}
+function calendarGrid(){
+ let first=day.slice(0,7)+'01',d=date(first),offset=(d.getDay()+6)%7
+ d.setMonth(d.getMonth()+1,0)
+ let out='<div class=row><button aria-label="Previous month" onclick="monthBy(-1)">‹</button><b>'+fmt(day,{month:'long',year:'numeric'})+'</b><button aria-label="Next month" onclick="monthBy(1)">›</button></div><div class=grid>'+['M','T','W','T','F','S','S'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(offset)
+ let totals={}
+ for(let t of tasks)if(t.day){let c=totals[t.day]||(totals[t.day]=[0,0]);c[1]++;if(t.done)c[0]++}
+ for(let i=1;i<=d.getDate();i++){
+  let s=first.slice(0,8)+pad(i),c=totals[s]
+  out+='<button data-date="'+s+'" onclick="pick(this.dataset.date)" class="'+(day===s?'active ':s===today()?'now ':'')+(day!==s&&c&&c[0]===c[1]?'all':'')+'">'+i+'<small>'+(c?c.join('/'):'')+(stateCount(s)?' •':'')+'</small></button>'
+ }
+ let delta=Math.round((date(day)-date(today()))/86400000)
+ month.innerHTML=out+'</div><p>Done / due · • Focus recorded</p><p><b>'+fmt(day,{weekday:'short',day:'numeric',month:'short'})+'</b> · '+(delta?Math.abs(delta)+' day'+(Math.abs(delta)>1?'s':'')+(delta>0?' away':' ago'):'Today')+' · '+stateCount(day)+' Pomodoros</p>'
+}
+setInterval(pulse,300);document.addEventListener('visibilitychange',pulse)
+function toggle(i){if(tasks[i]===linked())createPhase(0,null,pom.round%4);tasks[i].done=!tasks[i].done;save();render()}
 let current=today()
-function refresh(){if(current!==today()){if(day===current)day=today();current=today();render()}tick()}
+function refresh(){if(current!==today()){if(page!==5&&day===current)day=today();current=today();render()}tick()}
 render();syncBell();refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncBell();refresh()}})
 </script></html>
