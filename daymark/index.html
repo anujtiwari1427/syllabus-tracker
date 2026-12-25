@@ -227,7 +227,7 @@ function pulse(){
 function pick(d){day=d;calendarGrid();draw()}
 function monthBy(n){let d=date(day);d.setDate(1);d.setMonth(d.getMonth()+n);pick(iso(d))}
 function calendarGrid(){
- let first=day.slice(0,7)+'01',d=date(first),offset=(d.getDay()+6)%7
+ let first=day.slice(0,8)+'01',d=date(first),offset=(d.getDay()+6)%7
  d.setMonth(d.getMonth()+1,0)
  let out='<div class=row><button aria-label="Previous month" onclick="monthBy(-1)">‹</button><b>'+fmt(day,{month:'long',year:'numeric'})+'</b><button aria-label="Next month" onclick="monthBy(1)">›</button></div><div class=grid>'+['M','T','W','T','F','S','S'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(offset)
  let totals={}

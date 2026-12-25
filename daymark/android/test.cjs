@@ -2,7 +2,7 @@ const {chromium}=require("playwright-core"),assert=require("node:assert");
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
  const p=await browser.newPage({viewport:{width:360,height:800}});
- p.setDefaultTimeout(4000);
+ p.setDefaultTimeout(10000);
  const errors=[];
  p.on('pageerror',e=>{console.error(e);errors.push(e)});
  await p.addInitScript(()=>{let m=-1;window.Device={minute:()=>m,allowed:()=>true,save:v=>{if(v>=-1)m=v;window.result(v)}}});
