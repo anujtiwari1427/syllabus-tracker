@@ -1,3 +1,7 @@
+## [Download Daymark for Android (.apk)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/download/Daymark.apk)
+
+Open the APK on Android 6 or newer to install. For alerts while the app is closed, tap the bell and save the recurring event in Google Calendar. This build uses a one-time signing key. Future builds may require uninstalling this version, which clears local progress.
+
 ## [Download Daymark (HTML)](https://github.com/anujtiwari1427/syllabus-tracker/raw/refs/heads/main/daymark/index.html)
 
 Save `index.html` and open it in your browser. On Android, if you see source code, long-press the download link and choose **Download link**.
