@@ -27,7 +27,7 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 
 ## 🔥 Key Features
 
-- 🧠 **Data Science & AI Curriculum Master Tile**: Centralized degree study program header with a 1-click **"Pop Out All Syllabi"** accordion expansion.
+- **My courses** shows topic counts and progress for each course. Use **Expand all** to open the visible syllabi.
 - ⏱️ **Inbuilt Pomodoro Focus Clock**:
   - 25-min Focus, 5-min Short Break, and 15-min Long Break timer modes.
   - Live header countdown display, audio/visual alerts, session counters, and celebratory confetti upon completion.
@@ -43,7 +43,7 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 - 🔄 **Spaced Repetition Tracking**:
   - Integrated 3-revision interval dots (Day 1, Day 3, Day 7) for long-term retention.
 - 🌗 **Dark & Light Mode**:
-  - Modern glassmorphic dark mode and clean light theme.
+  - Forest green and warm neutrals in light mode, with a charcoal dark theme.
 - 💾 **Data Backup & Restore**:
   - Export full syllabus state to JSON backup files and restore anytime.
 
@@ -52,9 +52,9 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 ## 🛠️ Technology Stack
 
 - **Frontend Core**: HTML5, Vanilla JavaScript (ES6+), Modern Vanilla CSS3
-- **Design System**: Modern Glassmorphic UI design with custom HSL color tokens, micro-animations, and CSS backdrop-filters
-- **Typography**: Google Fonts (`Outfit` for executive titles + `Inter` for crisp body readability)
-- **Icons**: FontAwesome 6 Pro CDN
+- **Design system** uses shared CSS variables, responsive layouts and reduced-motion preferences.
+- **Typography** uses local system fonts.
+- **Icons** use locally embedded SVG masks.
 
 ---
 
@@ -63,7 +63,8 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 ```
 .
 ├── index.html       # Main HTML markup, modals, and accessibility structure
-├── styles.css       # Glassmorphism design system, CSS variables, & media queries
+├── styles.css       # Theme variables and responsive layouts
+├── icons.css        # Local SVG icons
 ├── app.js           # State engine, Pomodoro timer, syllabus parser, & Study Hub
 ├── assets/          # Pre-loaded syllabus asset images & resources
 └── README.md        # Project documentation
