@@ -283,13 +283,6 @@
     parsedPreviewList: document.getElementById('parsed-preview-list'),
     confirmUploadSyllabusBtn: document.getElementById('confirm-upload-syllabus-btn'),
 
-    // Study Hub Elements
-    studyHubModal: document.getElementById('study-hub-modal'),
-    openStudyHubModalBtn: document.getElementById('open-study-hub-modal'),
-    closeStudyHubModalBtn: document.getElementById('close-study-hub-modal'),
-    cancelStudyHubModalBtn: document.getElementById('cancel-study-hub-modal'),
-    hubCourseTabs: document.getElementById('hub-course-tabs'),
-
     // Pomodoro & Streak Elements
     pomoModal: document.getElementById('pomodoro-modal'),
     openPomoModalBtn: document.getElementById('open-pomodoro-modal'),
@@ -346,12 +339,12 @@
     }
   }
 
-  function saveState() {
+  function saveState(render = true) {
     localStorage.setItem('syllabusPro_state', JSON.stringify({
       courses: state.courses,
       theme: state.theme
     }));
-    renderApp();
+    if (render) renderApp();
   }
 
   /* ==========================================================================
@@ -372,7 +365,7 @@
   function toggleTheme() {
     const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
     applyTheme(nextTheme);
-    saveState();
+    saveState(false);
   }
 
   /* ==========================================================================
@@ -493,6 +486,7 @@
     DOM.statCompletionSub.textContent = `${masteredCount} of ${totalTopics} topics complete`;
     DOM.statMasteredCount.textContent = `${masteredCount}`;
     DOM.statReviewCount.textContent = reviewCount;
+    document.getElementById('show-review').disabled = !reviewCount;
 
     // Exam Countdown Card
     if (nearestExamCourse) {
@@ -542,14 +536,41 @@
     return legacyColors[color] || (/^#[0-9a-f]{6}$/i.test(color) ? color : '#506f8a');
   }
 
+  const filterToggle = document.getElementById('filter-toggle');
+  filterToggle.addEventListener('click', () => {
+    filterToggle.setAttribute('aria-expanded', filterToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.getElementById('show-review').addEventListener('click', () => {
+    DOM.globalSearch.value = state.searchQuery = '';
+    state.filterCourse = 'all';
+    filterToggle.setAttribute('aria-expanded', 'true');
+    DOM.statusTabs.querySelector('[data-tab="Needs Review"]').click();
+    document.querySelector('.course-tools').scrollIntoView({block: 'start'});
+  });
+
+  function updateExpandButton() {
+    const visible = state.courses.filter(c => state.filterCourse === 'all' || state.filterCourse === c.id);
+    const expanded = visible.every(c => c.expanded);
+    DOM.popoutBtnText.textContent = expanded ? 'Collapse all' : 'Expand all';
+    DOM.toggleAllSyllabiBtn.setAttribute('aria-expanded', expanded);
+  }
+
+  function setExpanded(card, expanded) {
+    card.classList.toggle('expanded', expanded);
+    card.querySelector('.expand-chevron').setAttribute('aria-expanded', expanded);
+    card.querySelector('.course-body').inert = !expanded;
+  }
+
   function renderApp() {
     if (!state.courses.some(c => c.id === state.filterCourse)) state.filterCourse = 'all';
     const count = document.getElementById('course-count');
     count.textContent = state.courses.length;
     const filtering = Boolean(state.searchQuery.trim()) || state.activeTab !== 'all';
     DOM.toggleAllSyllabiBtn.hidden = filtering || !state.courses.length;
-    const visible = state.courses.filter(c => state.filterCourse === 'all' || state.filterCourse === c.id);
-    DOM.popoutBtnText.textContent = visible.every(c => c.expanded) ? 'Collapse all' : 'Expand all';
+    updateExpandButton();
+    const filterCount = Number(state.activeTab !== 'all') + Number(state.filterCourse !== 'all') + Number(state.sortBy !== 'default');
+    filterToggle.querySelector('span').textContent = filterCount ? 'Filters & sort (' + filterCount + ')' : 'Filters & sort';
     DOM.statusTabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === state.activeTab));
 
     updateMetrics();
@@ -650,7 +671,7 @@
           </div>
         </div>
 
-        <div class="course-body">
+        <div class="course-body" ${isExpanded ? "" : "inert"}><div class="course-content">
           <div class="course-meta-bar">
             <div class="meta-item">
               <i class="fa-regular fa-calendar-check meta-icon"></i>
@@ -660,9 +681,6 @@
               <i class="fa-solid fa-layer-group meta-icon"></i>
               <span>${course.modules.length} Modules</span>
             </div>
-            <button class="btn btn-secondary" style="height: 30px; font-size: 0.78rem;" data-action="open-course-resources" data-course-id="${course.id}">
-              <i class="fa-solid fa-graduation-cap" style="color: var(--accent-blue);"></i> Playlists & Notes
-            </button>
             <button class="btn btn-secondary" style="height: 30px; font-size: 0.78rem;" data-action="add-module">
               <i class="fa-solid fa-plus"></i> Add Module
             </button>
@@ -693,9 +711,10 @@
               </div>
             `).join('')}
           </div>
-        </div>
+        </div></div>
       `;
 
+      courseCard.querySelector('.expand-chevron').setAttribute('aria-label', 'Toggle ' + course.title);
       DOM.coursesContainer.appendChild(courseCard);
     });
     count.textContent = DOM.coursesContainer.childElementCount;
@@ -706,6 +725,7 @@
       DOM.coursesContainer.querySelector('button').onclick = () => {
         DOM.globalSearch.value = state.searchQuery = '';
         state.filterCourse = 'all';
+        state.sortBy = DOM.sortSelect.value = 'default';
         DOM.statusTabs.querySelector('[data-tab="all"]').click();
       };
     }
@@ -778,7 +798,9 @@
       const course = state.courses.find(c => c.id === courseId);
       if (course) {
         course.expanded = !course.expanded;
-        saveState();
+        setExpanded(courseCard, course.expanded);
+        updateExpandButton();
+        saveState(false);
       }
     } else if (action === 'edit-course') {
       e.stopPropagation();
@@ -790,8 +812,6 @@
         saveState();
         showToast('Course deleted', 'fa-trash', 'var(--accent-red)');
       }
-    } else if (action === 'open-course-resources') {
-      openStudyHubModal(courseId);
     } else if (action === 'add-module') {
       openModuleModal(courseId);
     } else if (action === 'edit-module') {
@@ -1329,258 +1349,6 @@
   });
 
   /* ==========================================================================
-     Inbuilt Study Hub & Playlists Engine
-     ========================================================================== */
-
-  const INBUILT_STUDY_HUB = [
-    {
-      courseId: 'sem3-dsa',
-      courseTitle: 'Data Structures & Algorithms (DSA)',
-      color: '#506f8a',
-      resources: [
-        {
-          title: "Jenny's Lectures - Complete DSA Course",
-          type: 'YouTube Playlist',
-          author: 'Jenny\'s Lectures CS IT',
-          url: 'https://www.youtube.com/@JennyslecturesCSIT',
-          desc: 'Complete beginner-to-advanced DSA explanation with step-by-step memory diagrams.'
-        },
-        {
-          title: "Striver's A2Z DSA Series & SDE Sheet",
-          type: 'YouTube & Web',
-          author: 'take U forward',
-          url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/',
-          desc: 'Comprehensive interview & problem solving series covering Arrays, Trees, Graphs & DP.'
-        },
-        {
-          title: 'Gate Smashers - Data Structures & Algorithms',
-          type: 'YouTube Playlist',
-          author: 'Gate Smashers',
-          url: 'https://www.youtube.com/playlist?list=PLxCzCOWd7aiEWPqIe11XfjPHz6H--1dff',
-          desc: 'Fast, exam-oriented lectures for university & GATE exams.'
-        },
-        {
-          title: 'GeeksforGeeks - DSA Free Learning Portal',
-          type: 'Online Notes',
-          author: 'GeeksforGeeks',
-          url: 'https://www.geeksforgeeks.org/data-structures/',
-          desc: 'Detailed code snippets, time complexities, and interactive algorithm animations.'
-        }
-      ]
-    },
-    {
-      courseId: 'sem3-la',
-      courseTitle: 'Linear Algebra',
-      color: '#78668b',
-      resources: [
-        {
-          title: '3Blue1Brown - Essence of Linear Algebra',
-          type: 'YouTube Playlist',
-          author: '3Blue1Brown',
-          url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab',
-          desc: 'Geometric intuition and animated visual concepts of vectors, matrices, & eigenvectors.'
-        },
-        {
-          title: 'Dr. Gajendra Purohit - Linear Algebra Lectures',
-          type: 'YouTube Playlist',
-          author: 'Dr. Gajendra Purohit',
-          url: 'https://www.youtube.com/@gajendrapurohit',
-          desc: 'Step-by-step problem-solving, exam shortcuts, and numerical examples.'
-        },
-        {
-          title: 'NPTEL - Linear Algebra by IIT Madras',
-          type: 'Video Course',
-          author: 'NPTEL / IIT Madras',
-          url: 'https://nptel.ac.in/courses/111106051',
-          desc: 'Formal university-level lectures covering vector spaces, inner products, & transformations.'
-        },
-        {
-          title: "Paul's Online Math Notes - Linear Algebra",
-          type: 'PDF Notes',
-          author: 'Lamar University',
-          url: 'https://tutorial.math.lamar.edu/Classes/LinAlg/LinAlg.aspx',
-          desc: 'Free downloadable lecture notes with worked solutions for determinants and matrix algebra.'
-        }
-      ]
-    },
-    {
-      courseId: 'sem3-lp',
-      courseTitle: 'Linear Programming & Optimization',
-      color: '#a16c39',
-      resources: [
-        {
-          title: 'Kauserwise - Operations Research Complete Series',
-          type: 'YouTube Playlist',
-          author: 'Kauserwise',
-          url: 'https://www.youtube.com/@kauserwise',
-          desc: 'Simple manual calculations for Simplex Method, Transportation (VAM), & Hungarian Method.'
-        },
-        {
-          title: 'Dr. Gajendra Purohit - LPP & Optimization Techniques',
-          type: 'YouTube Playlist',
-          author: 'Dr. Gajendra Purohit',
-          url: 'https://www.youtube.com/@gajendrapurohit',
-          desc: 'Graphical method, Big M Method, and duality problem-solving for engineering exams.'
-        },
-        {
-          title: 'Tutorialspoint - Operations Research Guide',
-          type: 'Online Notes',
-          author: 'Tutorialspoint',
-          url: 'https://www.tutorialspoint.com/operations_research/index.htm',
-          desc: 'Step-by-step solved examples for LPP, Transportation, & Assignment problems.'
-        }
-      ]
-    },
-    {
-      courseId: 'sem3-dm',
-      courseTitle: 'Data Mining & Exploration',
-      color: '#437662',
-      resources: [
-        {
-          title: 'Gate Smashers - Data Mining & Data Warehousing',
-          type: 'YouTube Playlist',
-          author: 'Gate Smashers',
-          url: 'https://www.youtube.com/playlist?list=PLxCzCOWd7aiHexyDzYgry0YZN29e7HdNB',
-          desc: 'Core lectures on Apriori Algorithm, Decision Trees, k-means, and Data Cleaning.'
-        },
-        {
-          title: 'Knowledge Gate - Data Mining Series',
-          type: 'YouTube Series',
-          author: 'Sanchit Jain (Knowledge Gate)',
-          url: 'https://www.youtube.com/@KnowledgeGate_KG',
-          desc: 'Structured exam notes and classification / clustering lecture videos.'
-        },
-        {
-          title: 'Javatpoint - Data Mining Notes & Tutorials',
-          type: 'Online Notes',
-          author: 'Javatpoint',
-          url: 'https://www.javatpoint.com/data-mining-tutorial',
-          desc: 'Detailed diagrams and explanation of KDD process, association mining, and evaluation.'
-        }
-      ]
-    },
-    {
-      courseId: 'sem3-dss',
-      courseTitle: 'Decision Support Systems & Data Warehousing',
-      color: '#a45851',
-      resources: [
-        {
-          title: 'Gate Smashers - Data Warehouse Architecture & OLAP',
-          type: 'YouTube Playlist',
-          author: 'Gate Smashers',
-          url: 'https://www.youtube.com/playlist?list=PLxCzCOWd7aiHexyDzYgry0YZN29e7HdNB',
-          desc: 'Star Schema, Snowflake Schema, ETL vs ELT, and OLAP vs OLTP operations.'
-        },
-        {
-          title: 'Neso Academy - Data Warehousing Foundations',
-          type: 'YouTube Series',
-          author: 'Neso Academy',
-          url: 'https://www.youtube.com/@nesoacademy',
-          desc: 'High quality whiteboard lectures on multi-dimensional data modeling.'
-        },
-        {
-          title: 'Tutorialspoint - Data Warehousing Guide',
-          type: 'Online Notes',
-          author: 'Tutorialspoint',
-          url: 'https://www.tutorialspoint.com/dwh/index.htm',
-          desc: 'Clean summaries of DW models, schema design, and OLAP slice/dice operations.'
-        }
-      ]
-    },
-    {
-      courseId: 'sem3-hindi',
-      courseTitle: 'Hindi Bhasha Kaushal (हिंदी भाषा कौशल)',
-      color: '#407780',
-      resources: [
-        {
-          title: 'Dr. Pawan Mishra - Hindi Bhasha Kaushal Lectures',
-          type: 'YouTube Series',
-          author: 'Learn to Know',
-          url: 'https://www.youtube.com/results?search_query=Dr+Pawan+Mishra+Hindi+Bhasha+Kaushal',
-          desc: 'Lectures on श्रवण, वाचन, पठन, एवं लेखन कौशल.'
-        },
-        {
-          title: 'Nitya Classes - Hindi Bhasha Kaushal',
-          type: 'YouTube Playlist',
-          author: 'Nitya Classes',
-          url: 'https://www.youtube.com/@NityaClasses',
-          desc: 'University course unit coverage and language skill methods.'
-        },
-        {
-          title: 'IGNOU eGyanKosh - Hindi Bhasha Kaushal Official Material',
-          type: 'PDF Notes',
-          author: 'eGyanKosh IGNOU',
-          url: 'https://egyankosh.ac.in/',
-          desc: 'Free downloadable textbook PDFs for Hindi Bhasha Kaushal units.'
-        }
-      ]
-    }
-  ];
-
-  function openStudyHubModal(courseId = 'all') {
-    renderStudyHubContent(courseId);
-    
-    if (DOM.hubCourseTabs) {
-      DOM.hubCourseTabs.querySelectorAll('.segmented-btn').forEach(b => {
-        if (b.getAttribute('data-hub') === courseId) b.classList.add('active');
-        else b.classList.remove('active');
-      });
-    }
-
-    DOM.studyHubModal.classList.add('active');
-  }
-
-  function renderStudyHubContent(filterHub = 'all') {
-    const container = document.getElementById('study-hub-content');
-    if (!container) return;
-
-    let items = [];
-    INBUILT_STUDY_HUB.forEach(group => {
-      if (filterHub === 'all' || group.courseId === filterHub) {
-        group.resources.forEach(r => {
-          items.push({ ...r, courseTitle: group.courseTitle, color: group.color });
-        });
-      }
-    });
-
-    if (items.length === 0) {
-      container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 30px;">No specific playlists configured for this course yet. Click "All Subjects" above to browse all playlists.</div>`;
-      return;
-    }
-
-    container.innerHTML = items.map(item => `
-      <div class="hub-card">
-        <div class="hub-info">
-          <span class="hub-type-badge">
-            ${item.type} &bull; ${item.author}
-          </span>
-          <h4 class="hub-title">${item.title}</h4>
-          <p class="hub-desc">${item.desc}</p>
-        </div>
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary hub-btn">
-          <span>Open Link</span> <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
-        </a>
-      </div>
-    `).join('');
-  }
-
-  // Study Hub Event Listeners
-  if (DOM.openStudyHubModalBtn) DOM.openStudyHubModalBtn.addEventListener('click', () => openStudyHubModal('all'));
-  if (DOM.closeStudyHubModalBtn) DOM.closeStudyHubModalBtn.addEventListener('click', () => DOM.studyHubModal.classList.remove('active'));
-  if (DOM.cancelStudyHubModalBtn) DOM.cancelStudyHubModalBtn.addEventListener('click', () => DOM.studyHubModal.classList.remove('active'));
-
-  if (DOM.hubCourseTabs) {
-    DOM.hubCourseTabs.addEventListener('click', function(e) {
-      const btn = e.target.closest('.segmented-btn');
-      if (!btn) return;
-      DOM.hubCourseTabs.querySelectorAll('.segmented-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const hubId = btn.getAttribute('data-hub');
-      renderStudyHubContent(hubId);
-    });
-  }
-
-  /* ==========================================================================
      Pomodoro Focus Timer & Daily Streak System Engine
      ========================================================================== */
 
@@ -1699,7 +1467,7 @@
     }
 
     if (DOM.pomoSessionsCount) {
-      DOM.pomoSessionsCount.innerHTML = `🍅 Completed Focus Sessions Today: <strong>${pomoState.sessionsToday}</strong>`;
+      DOM.pomoSessionsCount.innerHTML = `Focus sessions today · <strong>${pomoState.sessionsToday}</strong>`;
     }
   }
 
@@ -1858,7 +1626,9 @@
     const visible = state.courses.filter(c => state.filterCourse === 'all' || state.filterCourse === c.id);
     const expand = !visible.every(c => c.expanded);
     visible.forEach(c => c.expanded = expand);
-    saveState();
+    DOM.coursesContainer.querySelectorAll('.course-card').forEach(card => setExpanded(card, expand));
+    updateExpandButton();
+    saveState(false);
   });
 
   // Keep focus inside the active dialog, then return to its trigger.

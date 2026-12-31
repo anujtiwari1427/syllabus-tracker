@@ -12,16 +12,12 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 
 ---
 
-# 🎓 SyllabusPro — Modern Minimalist Syllabus & Study Tracker
+# SyllabusPro
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/UI-Minimalist-0071e3?style=for-the-badge" alt="Minimalist UI">
-  <img src="https://img.shields.io/badge/Vanilla-JS%20%2F%20HTML5%20%2F%20CSS3-ff9f0a?style=for-the-badge" alt="Stack">
-  <img src="https://img.shields.io/badge/Author-Anuj%20Tiwari-bf5af2?style=for-the-badge" alt="Author">
-</p>
+[Visit SyllabusPro](https://syllabus-tracker-green.vercel.app) · [Open the dashboard](https://syllabus-tracker-green.vercel.app/dashboard.html)
 
-> **SyllabusPro** is a professional, high-visibility, minimalist syllabus tracking application built with fluid animations, interactive progress analytics, spaced repetition tracking, an inbuilt Pomodoro focus timer, a daily streak system, and an integrated study hub with YouTube playlists and lecture notes.
+Organize courses and topics, track progress, save notes and plan reviews. Progress is stored in the current browser. Export a backup before switching devices.
+
 
 ---
 
@@ -34,9 +30,6 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 - ⚡ **Daily Study Streak System**:
   - Tracks consecutive daily study momentum automatically when mastering topics or completing focus sessions.
   - Persistent activity log with timestamps.
-- 🎓 **Inbuilt Study Hub & YouTube Playlists**:
-  - Direct 1-click access to curated video lecture series (*Jenny's Lectures, Striver takeUforward, 3Blue1Brown, Dr. Gajendra Purohit, Kauserwise, Gate Smashers, Dr. Pawan Mishra*).
-  - Quick links to free standard notes (*GeeksforGeeks, Paul's Online Math Notes, IGNOU eGyanKosh, Javatpoint, Tutorialspoint*).
 - 📤 **Drag & Drop Syllabus Uploader & Text Parser**:
   - Upload `.txt`, `.json`, `.md`, or `.csv` files or paste syllabus text.
   - Automatically extracts units, modules, and topic lines into a trackable course card.
@@ -67,7 +60,7 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 ├── dashboard.html   # Tracker dashboard and dialogs
 ├── styles.css       # Theme variables and responsive layouts
 ├── icons.css        # Local SVG icons
-├── app.js           # State engine, Pomodoro timer, syllabus parser, & Study Hub
+├── app.js           # State engine, Pomodoro timer, and syllabus parser
 ├── assets/          # Pre-loaded syllabus asset images & resources
 └── README.md        # Project documentation
 ```

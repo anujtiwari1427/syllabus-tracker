@@ -22,12 +22,13 @@
     <section class="hero">
       <div>
         <p class="label">Syllabus tracker</p>
-        <h1>Know what to<br>study <em>next.</em></h1>
-        <p class="intro">Break your syllabus into topics, see what you’ve mastered and pick up where you left off.</p>
-        <a class="button" href="dashboard.html">Start tracking <span aria-hidden="true">→</span></a>
+        <h1>Your syllabus,<br><em>one topic</em><br>at a time.</h1>
+        <p class="intro">Track what you’ve mastered, plan your next review and focus with a built-in timer.</p>
+        <a class="button" href="dashboard.html"><span id="action">Start tracking</span> <span aria-hidden="true">→</span></a>
         <p class="hint">No sign-up required. Progress stays in this browser.</p>
       </div>
       <section class="preview" aria-label="Interactive sample course">
+        <div class="sky" aria-hidden="true"></div>
         <div class="paper">
           <div class="row">
             <p class="label">Sample course</p>
@@ -41,7 +42,7 @@
           <label><input type="checkbox"><span>Stacks and queues</span><small>25 min</small></label>
           <label><input type="checkbox"><span>Binary trees</span><small>40 min</small></label>
         </div>
-        <p>Try it here. Check a topic to update the progress bar.</p>
+        <p>Check a topic to try the tracker.</p>
       </section>
     </section>
     <section id="guide">
@@ -75,6 +76,12 @@
   </main>
   <footer><span>SyllabusPro by Anuj Tiwari</span><a href="dashboard.html">Open tracker →</a></footer>
   <script>
+    try {
+      if (localStorage.getItem('syllabusPro_state')) {
+        document.getElementById('action').textContent = 'Continue studying';
+      }
+    } catch { /* Storage may be disabled in private browsing. */ }
+
     const preview = document.querySelector('.preview');
     const bar = preview.querySelector('progress');
     function updateSample() {
@@ -82,7 +89,12 @@
       document.getElementById('count').textContent = bar.value + ' of ' + bar.max + ' topics mastered';
       document.getElementById('percent').textContent = Math.round(bar.position * 100) + '%';
     }
-    preview.addEventListener('change', updateSample);
+    preview.addEventListener('change', () => {
+      updateSample();
+      preview.lastElementChild.textContent = bar.position === 1
+        ? 'Sample complete. Open the tracker to add your own course.'
+        : 'Check a topic to try the tracker.';
+    });
     window.addEventListener('pageshow', updateSample);
   </script>
 </body>

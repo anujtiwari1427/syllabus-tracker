@@ -19,7 +19,6 @@
 
     <header class="topbar">
       <a class="brand" href="index.html"><i class="fa-solid fa-book-open"></i>SyllabusPro</a>
-      <button class="btn btn-secondary" aria-label="Study hub" id="open-study-hub-modal"><i class="fa-solid fa-graduation-cap"></i>Study hub</button>
       <button class="btn btn-secondary" id="open-pomodoro-modal" title="Focus timer"><i class="fa-solid fa-stopwatch"></i><span id="pomo-header-time">25:00</span></button>
       <button class="btn btn-icon" id="backup-btn" aria-label="Backup and restore" title="Backup and restore"><i class="fa-solid fa-download"></i></button>
       <button class="btn btn-icon" id="theme-toggle" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
@@ -46,7 +45,7 @@
       </div>
       <div class="metrics">
         <div><i class="fa-solid fa-circle-check"></i>Mastered<strong id="stat-mastered-count"></strong></div>
-        <div><i class="fa-solid fa-clock-rotate-left"></i>Needs review<strong id="stat-review-count"></strong></div>
+        <button id="show-review" title="Show topics that need review"><i class="fa-solid fa-clock-rotate-left"></i>Needs review<strong id="stat-review-count"></strong></button>
         <div><i class="fa-solid fa-calendar"></i>Next exam<strong id="stat-exam-countdown"></strong><small id="stat-exam-course"></small></div>
         <button id="streak-card-btn" title="View study activity"><i class="fa-solid fa-fire"></i>Study streak<strong id="stat-streak-count"></strong></button>
       </div>
@@ -55,13 +54,16 @@
       <h2>My courses <span id="course-count"></span></h2>
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="search" id="global-search" class="search-input" aria-label="Search courses, topics and notes" placeholder="Search courses, topics, notes…">
+        <input type="search" id="global-search" class="search-input" aria-label="Search courses, topics and notes" placeholder="Search courses or topics…">
       </div>
       <button class="btn btn-secondary" id="toggle-all-syllabi-btn"><i class="fa-solid fa-chevron-down"></i><span id="popout-btn-text">Expand all</span></button>
     </section>
 
     <!-- Filter & Segmented Navigation Controls -->
-    <div class="controls-bar">
+    <button id="filter-toggle" class="btn btn-secondary" aria-controls="filters" aria-expanded="false">
+      <i class="fa-solid fa-layer-group"></i><span>Filters & sort</span><i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="controls-bar" id="filters">
       <div class="segmented-control" id="status-tabs">
         <button class="segmented-btn active" data-tab="all">All Topics</button>
         <button class="segmented-btn" data-tab="In Progress">In Progress</button>
@@ -250,7 +252,7 @@
 
         <div class="form-group">
           <label class="form-label" for="drawer-resource-url">Resource Links & URLs</label>
-          <input type="url" id="drawer-resource-url" class="form-input" placeholder="https://docs.example.com or YouTube lecture link">
+          <input type="url" id="drawer-resource-url" class="form-input" placeholder="https://example.com/notes">
         </div>
       </div>
       <div class="modal-footer">
@@ -346,51 +348,18 @@ UNIT II: Data Link Layer
     </div>
   </div>
 
-  <!-- Modal: Inbuilt Study Hub & Playlists -->
-  <div class="modal-overlay" id="study-hub-modal">
-    <div class="modal-card" style="max-width: 720px;">
-      <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-blue);"></i> Study hub</h3>
-        <button aria-label="Close" class="btn-icon-sm" id="close-study-hub-modal"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
-          Curated YouTube playlists, video lecture series, and free standard textbook notes for all your subjects.
-        </p>
-
-        <!-- Course Tabs in Study Hub -->
-        <div class="segmented-control" id="hub-course-tabs" style="overflow-x: auto; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 6px;">
-          <button class="segmented-btn active" data-hub="all">All Subjects</button>
-          <button class="segmented-btn" data-hub="sem3-dsa">DSA</button>
-          <button class="segmented-btn" data-hub="sem3-la">Linear Algebra</button>
-          <button class="segmented-btn" data-hub="sem3-lp">LPP & Optimization</button>
-          <button class="segmented-btn" data-hub="sem3-dm">Data Mining</button>
-          <button class="segmented-btn" data-hub="sem3-dss">DSS & DW</button>
-          <button class="segmented-btn" data-hub="sem3-hindi">Hindi Bhasha Kaushal</button>
-        </div>
-
-        <div id="study-hub-content" style="display: flex; flex-direction: column; gap: 14px; max-height: 440px; overflow-y: auto; padding-right: 4px;">
-          <!-- Dynamically populated resource cards -->
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" id="cancel-study-hub-modal">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Pomodoro Focus Clock -->
+  <!-- Modal: Focus timer -->
   <div class="modal-overlay" id="pomodoro-modal">
     <div class="modal-card" style="max-width: 480px; text-align: center;">
       <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-stopwatch" style="color: var(--accent-red);"></i> Pomodoro Focus Clock</h3>
+        <h3 class="modal-title"><i class="fa-solid fa-stopwatch" style="color: var(--accent-red);"></i> Focus timer</h3>
         <button aria-label="Close" class="btn-icon-sm" id="close-pomo-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="segmented-control" id="pomo-mode-tabs" style="justify-content: center; margin-bottom: 20px;">
-          <button class="segmented-btn active" data-pomo-mode="work">Focus (25m)</button>
-          <button class="segmented-btn" data-pomo-mode="shortBreak">Short Break (5m)</button>
-          <button class="segmented-btn" data-pomo-mode="longBreak">Long Break (15m)</button>
+          <button class="segmented-btn active" data-pomo-mode="work">Focus · 25m</button>
+          <button class="segmented-btn" data-pomo-mode="shortBreak">Short · 5m</button>
+          <button class="segmented-btn" data-pomo-mode="longBreak">Long · 15m</button>
         </div>
 
         <div class="pomo-clock-display" id="pomo-clock-box">
@@ -424,7 +393,7 @@ UNIT II: Data Link Layer
   <div class="modal-overlay" id="streak-modal">
     <div class="modal-card" style="max-width: 480px; text-align: center;">
       <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-fire" style="color: var(--accent-amber);"></i> Study Streak & Activity</h3>
+        <h3 class="modal-title"><i class="fa-solid fa-fire" style="color: var(--accent-amber);"></i> Study activity</h3>
         <button aria-label="Close" class="btn-icon-sm" id="close-streak-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
@@ -449,7 +418,7 @@ UNIT II: Data Link Layer
   </div>
 
   <!-- Toast Container -->
-  <div class="toast-container" id="toast-container"></div>
+  <div role="status" class="toast-container" id="toast-container"></div>
 
   <!-- JS Script -->
   <script src="app.js"></script>
