@@ -1,163 +1,63 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SyllabusPro - Apple-Inspired Minimalist Syllabus Tracker</title>
+  <title>SyllabusPro - Study dashboard</title>
   <meta name="description" content="A professional, high-visibility, minimalist syllabus tracking application with interactive progress analytics, spaced repetition tracking, and fluid animations.">
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="styles.css">
   
-  <!-- FontAwesome Icons CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="icons.css">
 </head>
 <body>
-
-  <!-- Ambient Glow Backgrounds -->
-  <div class="ambient-glow ambient-glow-1"></div>
-  <div class="ambient-glow ambient-glow-2"></div>
-  <div class="ambient-glow ambient-glow-3"></div>
-
   <!-- Canvas for Confetti Animations -->
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-container">
 
-    <!-- Sticky Glass Navigation Header -->
-    <header class="header-glass">
-      <div class="brand-logo" id="brand-home-btn">
-        <div class="brand-icon">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <div class="brand-title-wrap">
-          <div class="brand-name">
-            Syllabus<span class="brand-tag">PRO</span>
-          </div>
-          <div class="brand-byline">by Anuj Tiwari</div>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <!-- Live Search Box -->
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="global-search" class="search-input" placeholder="Search topics, modules...">
-        </div>
-
-        <!-- Theme Toggle -->
-        <button class="btn btn-icon" id="theme-toggle" title="Toggle Theme (Light / Dark)">
-          <i class="fa-solid fa-moon" id="theme-icon"></i>
-        </button>
-
-        <!-- Import / Export Modal Trigger -->
-        <button class="btn btn-secondary" id="backup-btn" title="Backup & Restore Data">
-          <i class="fa-solid fa-arrow-down-up-across-line"></i> Data
-        </button>
-
-        <!-- Upload Syllabus Button -->
-        <button class="btn btn-secondary" id="open-upload-syllabus-modal" title="Upload Syllabus Document to Track">
-          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Syllabus
-        </button>
-
-        <!-- Pomodoro Focus Timer Trigger -->
-        <button class="btn btn-secondary" id="open-pomodoro-modal" title="Inbuilt Pomodoro Focus Timer">
-          <i class="fa-solid fa-stopwatch" style="color: var(--accent-red);"></i> <span id="pomo-header-time">25:00</span>
-        </button>
-
-        <!-- Study Hub Button -->
-        <button class="btn btn-secondary" id="open-study-hub-modal" title="Inbuilt YouTube Playlists & Study Notes">
-          <i class="fa-solid fa-graduation-cap" style="color: var(--accent-blue);"></i> Study Hub
-        </button>
-
-        <!-- New Course Button -->
-        <button class="btn btn-primary" id="open-new-course-modal">
-          <i class="fa-solid fa-plus"></i> New Course
-        </button>
-      </div>
+    <header class="topbar">
+      <a class="brand" href="#"><i class="fa-solid fa-book-open"></i>SyllabusPro</a>
+      <button class="btn btn-secondary" aria-label="Study hub" id="open-study-hub-modal"><i class="fa-solid fa-graduation-cap"></i>Study hub</button>
+      <button class="btn btn-secondary" id="open-pomodoro-modal" title="Focus timer"><i class="fa-solid fa-stopwatch"></i><span id="pomo-header-time">25:00</span></button>
+      <button class="btn btn-icon" id="backup-btn" aria-label="Backup and restore" title="Backup and restore"><i class="fa-solid fa-download"></i></button>
+      <button class="btn btn-icon" id="theme-toggle" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
     </header>
-
-    <!-- Hero & Analytics Dashboard -->
-    <section class="hero-section">
-      <div class="hero-welcome">
-        <div class="date-badge">
-          <i class="fa-regular fa-calendar"></i> <span id="current-date-str">Wednesday, July 22</span>
-        </div>
-        <h1 class="hero-title">Your <span>Syllabus Tracker</span></h1>
-        <p class="hero-subtitle">Syllabus Pro by <strong>Anuj Tiwari</strong> — All your courses and topics imported and ready to track. Master topics, prepare for exams, and track spaced repetition.</p>
-        
-        <!-- Quick Stats Grid -->
-        <div class="quick-stats-grid">
-          <div class="stat-card">
-            <div class="stat-header">
-              <span>Completion</span>
-              <div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div>
-            </div>
-            <div class="stat-value" id="stat-completion-pct">0%</div>
-            <div class="stat-sub" id="stat-completion-sub">Overall progress</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-header">
-              <span>Mastered</span>
-              <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
-            </div>
-            <div class="stat-value" id="stat-mastered-count">0 / 0</div>
-            <div class="stat-sub">Topics completed</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-header">
-              <span>Needs Review</span>
-              <div class="stat-icon amber"><i class="fa-solid fa-clock-rotate-left"></i></div>
-            </div>
-            <div class="stat-value" id="stat-review-count">0</div>
-            <div class="stat-sub">Spaced repetition</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-header">
-              <span>Next Exam</span>
-              <div class="stat-icon purple"><i class="fa-solid fa-hourglass-half"></i></div>
-            </div>
-            <div class="stat-value" id="stat-exam-countdown">--</div>
-            <div class="stat-sub" id="stat-exam-course">Target deadline</div>
-          </div>
-
-          <div class="stat-card" id="streak-card-btn" style="cursor: pointer;" title="View Study Streak & Activity">
-            <div class="stat-header">
-              <span>Daily Streak</span>
-              <div class="stat-icon amber"><i class="fa-solid fa-fire"></i></div>
-            </div>
-            <div class="stat-value" id="stat-streak-count">1 Day</div>
-            <div class="stat-sub" id="stat-streak-sub">Daily focus momentum</div>
-          </div>
-        </div>
+    <section class="heading">
+      <div><div class="date"><i class="fa-regular fa-calendar"></i><span id="current-date-str"></span></div>
+        <h1>Study overview</h1>
       </div>
-
-      <!-- Hero Gauge Card -->
-      <div class="hero-gauge-card">
-        <div class="gauge-wrapper">
-          <svg class="gauge-svg" viewBox="0 0 160 160">
-            <defs>
-              <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--accent-blue)"/>
-                <stop offset="50%" stop-color="var(--accent-purple)"/>
-                <stop offset="100%" stop-color="var(--accent-green)"/>
-              </linearGradient>
-            </defs>
-            <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
-            <circle class="gauge-fill" id="master-gauge-fill" cx="80" cy="80" r="70"></circle>
+      <div class="actions">
+        <button class="btn btn-secondary" id="open-upload-syllabus-modal"><i class="fa-solid fa-upload"></i>Import syllabus</button>
+        <button class="btn btn-primary" id="open-new-course-modal"><i class="fa-solid fa-plus"></i>New course</button>
+      </div>
+    </section>
+    <section class="overview" aria-label="Study statistics">
+      <div class="summary">
+        <div class="ring">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="70" stroke="#ffffff38"/>
+            <circle id="master-gauge-fill" cx="80" cy="80" r="70" stroke="#e5ead0" stroke-dasharray="440" stroke-dashoffset="440"/>
           </svg>
-          <div class="gauge-content">
-            <div class="gauge-percent" id="gauge-pct-text">0%</div>
-            <div class="gauge-label">Mastery Ring</div>
-          </div>
+          <strong id="gauge-pct-text">0%</strong>
         </div>
-        <p style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 500;">
-          <i class="fa-solid fa-fire" style="color: var(--accent-amber);"></i> <span id="streak-text">Keep your daily streak going!</span>
-        </p>
+        <div><h2>Overall progress</h2><span id="stat-completion-sub"></span></div>
       </div>
+      <div class="metrics">
+        <div><i class="fa-solid fa-circle-check"></i>Mastered<strong id="stat-mastered-count"></strong></div>
+        <div><i class="fa-solid fa-clock-rotate-left"></i>Needs review<strong id="stat-review-count"></strong></div>
+        <div><i class="fa-solid fa-calendar"></i>Next exam<strong id="stat-exam-countdown"></strong><small id="stat-exam-course"></small></div>
+        <button id="streak-card-btn" title="View study activity"><i class="fa-solid fa-fire"></i>Study streak<strong id="stat-streak-count"></strong></button>
+      </div>
+    </section>
+    <section class="course-tools">
+      <h2>My courses <span id="course-count"></span></h2>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="search" id="global-search" class="search-input" aria-label="Search courses, topics and notes" placeholder="Search courses, topics, notes…">
+      </div>
+      <button class="btn btn-secondary" id="toggle-all-syllabi-btn"><i class="fa-solid fa-chevron-down"></i><span id="popout-btn-text">Expand all</span></button>
     </section>
 
     <!-- Filter & Segmented Navigation Controls -->
@@ -171,35 +71,17 @@
       </div>
 
       <div class="filter-group">
-        <select class="filter-select" id="course-filter-select">
-          <option value="all">All Courses</option>
+        <select aria-label="Topic status" class="filter-select" id="mobile-status"></select>
+        <select aria-label="Course" class="filter-select" id="course-filter-select">
+          <option value="all">All courses</option>
         </select>
 
-        <select class="filter-select" id="sort-select">
-          <option value="default">Default Order</option>
-          <option value="priority">Priority (High to Low)</option>
+        <select aria-label="Sort topics" class="filter-select" id="sort-select">
+          <option value="default">Default order</option>
+          <option value="priority">Priority</option>
           <option value="status">Status</option>
           <option value="name">Alphabetical</option>
         </select>
-      </div>
-    </div>
-
-    <!-- Data Science Study Master Tile -->
-    <div class="program-master-tile" id="ds-program-tile" title="Click to pop out all course syllabi!">
-      <div class="program-tile-left">
-        <div class="program-icon-badge">
-          <i class="fa-solid fa-brain"></i>
-        </div>
-        <div class="program-info">
-          <div class="program-tag">Data Science & AI Curriculum</div>
-          <h2 class="program-title">Data Science Study Program</h2>
-          <p class="program-desc">All 6 core subjects (DSA, Linear Algebra, Optimization, Data Mining, DSS, Hindi Skills) in one place.</p>
-        </div>
-      </div>
-      <div class="program-tile-right">
-        <button class="btn btn-primary" id="toggle-all-syllabi-btn">
-          <i class="fa-solid fa-book-open"></i> <span id="popout-btn-text">Pop Out All Syllabi</span>
-        </button>
       </div>
     </div>
 
@@ -220,7 +102,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title" id="course-modal-title">Create New Course</h3>
-        <button class="btn-icon-sm" id="close-course-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-course-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="course-form">
         <div class="modal-body">
@@ -243,14 +125,14 @@
           <div class="form-group">
             <label class="form-label">Theme Accent Color</label>
             <div class="color-swatches">
-              <div class="color-swatch active" data-color="#0071e3" style="background: #0071e3;"></div>
-              <div class="color-swatch" data-color="#30d158" style="background: #30d158;"></div>
-              <div class="color-swatch" data-color="#ff9f0a" style="background: #ff9f0a;"></div>
-              <div class="color-swatch" data-color="#bf5af2" style="background: #bf5af2;"></div>
-              <div class="color-swatch" data-color="#ff453a" style="background: #ff453a;"></div>
-              <div class="color-swatch" data-color="#64d2ff" style="background: #64d2ff;"></div>
+              <button type="button" class="color-swatch active" data-color="#506f8a" style="background: #506f8a;"></button>
+              <button type="button" class="color-swatch" data-color="#437662" style="background: #437662;"></button>
+              <button type="button" class="color-swatch" data-color="#a16c39" style="background: #a16c39;"></button>
+              <button type="button" class="color-swatch" data-color="#78668b" style="background: #78668b;"></button>
+              <button type="button" class="color-swatch" data-color="#a45851" style="background: #a45851;"></button>
+              <button type="button" class="color-swatch" data-color="#407780" style="background: #407780;"></button>
             </div>
-            <input type="hidden" id="course-color-input" value="#0071e3">
+            <input type="hidden" id="course-color-input" value="#506f8a">
           </div>
         </div>
         <div class="modal-footer">
@@ -266,7 +148,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title" id="module-modal-title">Add Module</h3>
-        <button class="btn-icon-sm" id="close-module-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-module-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="module-form">
         <div class="modal-body">
@@ -290,7 +172,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title" id="topic-modal-title">Add Topic</h3>
-        <button class="btn-icon-sm" id="close-topic-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-topic-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="topic-form">
         <div class="modal-body">
@@ -343,7 +225,7 @@
           <h3 class="modal-title" id="drawer-topic-title">Topic Notes</h3>
           <span style="font-size: 0.78rem; color: var(--text-secondary);" id="drawer-topic-path">Course / Module</span>
         </div>
-        <button class="btn-icon-sm" id="close-drawer-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-drawer-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <input type="hidden" id="drawer-topic-id">
@@ -352,12 +234,12 @@
         <div class="form-group" style="background: var(--bg-secondary); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <label class="form-label" style="display: flex; align-items: center; justify-content: space-between;">
             <span><i class="fa-solid fa-arrows-rotate" style="color: var(--accent-green);"></i> Spaced Repetition Tracker</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted);">Click checkmark when revised</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Select completed reviews</span>
           </label>
           <div style="display: flex; gap: 12px; margin-top: 8px;">
-            <button class="btn btn-secondary drawer-rep-btn" data-rep="1">1st Review (Day 1)</button>
-            <button class="btn btn-secondary drawer-rep-btn" data-rep="2">2nd Review (Day 3)</button>
-            <button class="btn btn-secondary drawer-rep-btn" data-rep="3">3rd Review (Day 7)</button>
+            <button class="btn btn-secondary drawer-rep-btn" data-rep="1">Day 1</button>
+            <button class="btn btn-secondary drawer-rep-btn" data-rep="2">Day 3</button>
+            <button class="btn btn-secondary drawer-rep-btn" data-rep="3">Day 7</button>
           </div>
         </div>
 
@@ -382,7 +264,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Data Backup & Presets</h3>
-        <button class="btn-icon-sm" id="close-backup-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-backup-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <p style="font-size: 0.88rem; color: var(--text-secondary);">Export your complete syllabus structure as JSON or restore from a backup file.</p>
@@ -398,7 +280,7 @@
         <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">Preset Sample Syllabi</h4>
         <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">Reset app state to default sample courses (Computer Science, Full-Stack, USMLE, Data Science).</p>
         
-        <button class="btn btn-secondary" id="reset-default-btn" style="width: 100%; border-color: rgba(255, 69, 58, 0.4); color: var(--accent-red);">
+        <button class="btn btn-secondary" id="reset-default-btn" style="width: 100%; border-color: var(--border-color); color: var(--accent-red);">
           <i class="fa-solid fa-rotate-left"></i> Reload Preset Syllabi
         </button>
       </div>
@@ -413,7 +295,7 @@
     <div class="modal-card" style="max-width: 580px;">
       <div class="modal-header">
         <h3 class="modal-title"><i class="fa-solid fa-cloud-arrow-up" style="color: var(--accent-blue);"></i> Upload Syllabus to Track</h3>
-        <button class="btn-icon-sm" id="close-upload-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-upload-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
@@ -468,8 +350,8 @@ UNIT II: Data Link Layer
   <div class="modal-overlay" id="study-hub-modal">
     <div class="modal-card" style="max-width: 720px;">
       <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-blue);"></i> Inbuilt Study Hub & YouTube Playlists</h3>
-        <button class="btn-icon-sm" id="close-study-hub-modal"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="modal-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-blue);"></i> Study hub</h3>
+        <button aria-label="Close" class="btn-icon-sm" id="close-study-hub-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
@@ -502,7 +384,7 @@ UNIT II: Data Link Layer
     <div class="modal-card" style="max-width: 480px; text-align: center;">
       <div class="modal-header">
         <h3 class="modal-title"><i class="fa-solid fa-stopwatch" style="color: var(--accent-red);"></i> Pomodoro Focus Clock</h3>
-        <button class="btn-icon-sm" id="close-pomo-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-pomo-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="segmented-control" id="pomo-mode-tabs" style="justify-content: center; margin-bottom: 20px;">
@@ -543,7 +425,7 @@ UNIT II: Data Link Layer
     <div class="modal-card" style="max-width: 480px; text-align: center;">
       <div class="modal-header">
         <h3 class="modal-title"><i class="fa-solid fa-fire" style="color: var(--accent-amber);"></i> Study Streak & Activity</h3>
-        <button class="btn-icon-sm" id="close-streak-modal"><i class="fa-solid fa-xmark"></i></button>
+        <button aria-label="Close" class="btn-icon-sm" id="close-streak-modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div style="font-size: 3.2rem; font-weight: 800; color: var(--accent-amber); margin: 10px 0; font-family: var(--font-heading);">

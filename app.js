@@ -11,9 +11,9 @@
       id: 'sem3-dsa',
       title: 'Data Structures & Algorithms',
       category: 'Computer Science Core',
-      color: '#0071e3',
+      color: '#506f8a',
       examDate: '2026-10-15',
-      expanded: true,
+      expanded: false,
       modules: [
         {
           id: 'mod-dsa-1',
@@ -42,7 +42,7 @@
       id: 'sem3-la',
       title: 'Linear Algebra',
       category: 'Mathematics',
-      color: '#bf5af2',
+      color: '#78668b',
       examDate: '2026-10-20',
       expanded: false,
       modules: [
@@ -73,7 +73,7 @@
       id: 'sem3-lp',
       title: 'Linear Programming & Optimization',
       category: 'Mathematics & OR',
-      color: '#ff9500',
+      color: '#a16c39',
       examDate: '2026-10-25',
       expanded: false,
       modules: [
@@ -103,7 +103,7 @@
       id: 'sem3-dm',
       title: 'Data Mining & Exploration',
       category: 'Data Science',
-      color: '#30d158',
+      color: '#437662',
       examDate: '2026-11-02',
       expanded: false,
       modules: [
@@ -131,7 +131,7 @@
       id: 'sem3-dss',
       title: 'Decision Support Systems & Data Warehousing',
       category: 'Information Systems',
-      color: '#ff2d55',
+      color: '#a45851',
       examDate: '2026-11-10',
       expanded: false,
       modules: [
@@ -158,7 +158,7 @@
       id: 'sem3-hindi',
       title: 'Hindi Bhasha Kaushal (हिंदी भाषा कौशल)',
       category: 'Language & Communication',
-      color: '#5e5ce6',
+      color: '#407780',
       examDate: '2026-11-15',
       expanded: false,
       modules: [
@@ -190,7 +190,7 @@
   // Application State
   let state = {
     courses: [],
-    theme: 'dark',
+    theme: 'light',
     activeTab: 'all',
     filterCourse: 'all',
     sortBy: 'default',
@@ -209,7 +209,6 @@
     currentDateStr: document.getElementById('current-date-str'),
 
     // Metric Elements
-    statCompletionPct: document.getElementById('stat-completion-pct'),
     statCompletionSub: document.getElementById('stat-completion-sub'),
     statMasteredCount: document.getElementById('stat-mastered-count'),
     statReviewCount: document.getElementById('stat-review-count'),
@@ -217,7 +216,6 @@
     statExamCourse: document.getElementById('stat-exam-course'),
     gaugeFill: document.getElementById('master-gauge-fill'),
     gaugePctText: document.getElementById('gauge-pct-text'),
-    streakText: document.getElementById('streak-text'),
 
     // Modals
     courseModal: document.getElementById('course-modal'),
@@ -312,12 +310,10 @@
     closeStreakModalBtn: document.getElementById('close-streak-modal'),
     cancelStreakModalBtn: document.getElementById('cancel-streak-modal'),
     statStreakCount: document.getElementById('stat-streak-count'),
-    statStreakSub: document.getElementById('stat-streak-sub'),
     streakModalCount: document.getElementById('streak-modal-count'),
     streakActivityLog: document.getElementById('streak-activity-log'),
 
     // Data Science Master Program Tile Elements
-    dsProgramTile: document.getElementById('ds-program-tile'),
     toggleAllSyllabiBtn: document.getElementById('toggle-all-syllabi-btn'),
     popoutBtnText: document.getElementById('popout-btn-text'),
 
@@ -336,7 +332,7 @@
       try {
         const parsed = JSON.parse(saved);
         state.courses = parsed.courses || DEFAULT_COURSES;
-        state.theme = parsed.theme || 'dark';
+        state.theme = parsed.theme || 'light';
       } catch (e) {
         state.courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
       }
@@ -345,7 +341,7 @@
       localStorage.setItem('syllabusPro_v3', 'sem3_v3');
       localStorage.setItem('syllabusPro_state', JSON.stringify({
         courses: state.courses,
-        theme: state.theme || 'dark'
+        theme: state.theme || 'light'
       }));
     }
   }
@@ -366,9 +362,9 @@
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     if (theme === 'light') {
-      DOM.themeIcon.className = 'fa-solid fa-sun';
-    } else {
       DOM.themeIcon.className = 'fa-solid fa-moon';
+    } else {
+      DOM.themeIcon.className = 'fa-solid fa-sun';
     }
     localStorage.setItem('syllabusPro_theme', theme);
   }
@@ -400,13 +396,14 @@
      ========================================================================== */
 
   function triggerConfetti() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = DOM.confettiCanvas;
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
     const particles = [];
-    const colors = ['#0071e3', '#30d158', '#ff9f0a', '#bf5af2', '#ff453a', '#64d2ff'];
+    const colors = ['#506f8a', '#437662', '#a16c39', '#78668b', '#a45851', '#407780'];
 
     for (let i = 0; i < 90; i++) {
       particles.push({
@@ -493,9 +490,8 @@
 
     const completionPct = totalTopics > 0 ? Math.round((masteredCount / totalTopics) * 100) : 0;
 
-    DOM.statCompletionPct.textContent = `${completionPct}%`;
     DOM.statCompletionSub.textContent = `${masteredCount} of ${totalTopics} topics complete`;
-    DOM.statMasteredCount.textContent = `${masteredCount} / ${totalTopics}`;
+    DOM.statMasteredCount.textContent = `${masteredCount}`;
     DOM.statReviewCount.textContent = reviewCount;
 
     // Exam Countdown Card
@@ -503,8 +499,8 @@
       DOM.statExamCountdown.textContent = `${minDaysLeft}d`;
       DOM.statExamCourse.textContent = nearestExamCourse.title;
     } else {
-      DOM.statExamCountdown.textContent = '--';
-      DOM.statExamCourse.textContent = 'No upcoming exam set';
+      DOM.statExamCountdown.textContent = '—';
+      DOM.statExamCourse.textContent = '';
     }
 
     // SVG Circular Gauge
@@ -513,12 +509,6 @@
     const offset = circumference - (circumference * completionPct) / 100;
     DOM.gaugeFill.style.strokeDashoffset = offset;
 
-    // Streak text
-    if (masteredCount > 0) {
-      DOM.streakText.textContent = `Mastery momentum active! ${masteredCount} topics completed.`;
-    } else {
-      DOM.streakText.textContent = 'Start by completing your first topic today!';
-    }
   }
 
   /* ==========================================================================
@@ -526,7 +516,7 @@
      ========================================================================== */
 
   function renderCourseFilterOptions() {
-    DOM.courseFilterSelect.innerHTML = '<option value="all">All Courses</option>';
+    DOM.courseFilterSelect.innerHTML = '<option value="all">All courses</option>';
     state.courses.forEach(c => {
       const opt = document.createElement('option');
       opt.value = c.id;
@@ -536,7 +526,32 @@
     });
   }
 
+  // Keep existing saved courses while translating the original accent palette.
+  const legacyColors = {
+    '#0071e3': '#506f8a',
+    '#30d158': '#437662',
+    '#ff9f0a': '#a16c39',
+    '#bf5af2': '#78668b',
+    '#ff453a': '#a45851',
+    '#64d2ff': '#407780',
+    '#ff9500': '#a16c39',
+    '#ff2d55': '#a45851',
+    '#5e5ce6': '#407780',
+  };
+  function courseAccent(color) {
+    return legacyColors[color] || (/^#[0-9a-f]{6}$/i.test(color) ? color : '#506f8a');
+  }
+
   function renderApp() {
+    if (!state.courses.some(c => c.id === state.filterCourse)) state.filterCourse = 'all';
+    const count = document.getElementById('course-count');
+    count.textContent = state.courses.length;
+    const filtering = Boolean(state.searchQuery.trim()) || state.activeTab !== 'all';
+    DOM.toggleAllSyllabiBtn.hidden = filtering || !state.courses.length;
+    const visible = state.courses.filter(c => state.filterCourse === 'all' || state.filterCourse === c.id);
+    DOM.popoutBtnText.textContent = visible.every(c => c.expanded) ? 'Collapse all' : 'Expand all';
+    DOM.statusTabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === state.activeTab));
+
     updateMetrics();
     renderCourseFilterOptions();
 
@@ -574,7 +589,7 @@
       // Filter Modules & Topics
       const matchedModules = course.modules.map(mod => {
         let topics = mod.topics.filter(top => {
-          const matchesSearch = query === '' || 
+          const matchesSearch = query === '' || course.title.toLowerCase().includes(query) ||
             top.title.toLowerCase().includes(query) || 
             mod.title.toLowerCase().includes(query) ||
             (top.notes && top.notes.toLowerCase().includes(query));
@@ -593,7 +608,8 @@
         }
 
         return { ...mod, filteredTopics: topics };
-      }).filter(m => m.filteredTopics.length > 0 || query === '');
+      }).filter(m => m.filteredTopics.length > 0 || !filtering);
+      if (filtering && !matchedModules.length) return;
 
       const isExpanded = course.expanded || query !== '' || activeTab !== 'all';
 
@@ -602,10 +618,11 @@
       courseCard.className = `course-card ${isExpanded ? 'expanded' : ''}`;
       courseCard.setAttribute('data-course-id', course.id);
 
+      courseCard.style.setProperty('--course', courseAccent(course.color));
       courseCard.innerHTML = `
         <div class="course-header" data-action="toggle-course">
           <div class="course-header-left">
-            <div class="course-color-pill" style="background: ${course.color}; shadow: 0 0 10px ${course.color}"></div>
+            <div class="course-color-pill"><i class="fa-solid fa-book-open"></i></div>
             <div class="course-title-group">
               <span class="course-category">${course.category || 'General'}</span>
               <h2 class="course-name">${course.title}</h2>
@@ -614,9 +631,9 @@
 
           <div class="course-header-right">
             <div class="course-progress-mini">
-              <div class="progress-text">${coursePct}% Mastered</div>
+              <div class="progress-text">${courseMastered} / ${courseTotal} topics · ${coursePct}%</div>
               <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: ${coursePct}%; background: ${course.color};"></div>
+                <div class="progress-bar-fill" style="width: ${coursePct}%; "></div>
               </div>
             </div>
 
@@ -627,9 +644,9 @@
               <i class="fa-solid fa-trash" style="color: var(--accent-red);"></i>
             </button>
             
-            <div class="expand-chevron">
+            <button class="expand-chevron" aria-label="Toggle course" aria-expanded="${isExpanded}" ${filtering ? "hidden" : ""}>
               <i class="fa-solid fa-chevron-down"></i>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -663,8 +680,8 @@
                     <button class="btn btn-secondary" style="height: 28px; font-size: 0.75rem;" data-action="add-topic">
                       <i class="fa-solid fa-plus"></i> Add Topic
                     </button>
-                    <button class="btn-icon-sm" data-action="edit-module"><i class="fa-solid fa-pen"></i></button>
-                    <button class="btn-icon-sm" data-action="delete-module"><i class="fa-solid fa-trash" style="color: var(--accent-red);"></i></button>
+                    <button class="btn-icon-sm" title="Edit module" data-action="edit-module"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-icon-sm" title="Delete module" data-action="delete-module"><i class="fa-solid fa-trash" style="color: var(--accent-red);"></i></button>
                   </div>
                 </div>
 
@@ -681,6 +698,17 @@
 
       DOM.coursesContainer.appendChild(courseCard);
     });
+    count.textContent = DOM.coursesContainer.childElementCount;
+    if (!DOM.coursesContainer.childElementCount) {
+      DOM.coursesContainer.innerHTML = `<div class="empty-state" role="status">
+        <h3>No matching topics</h3><button class="btn btn-secondary">Clear filters</button>
+      </div>`;
+      DOM.coursesContainer.querySelector('button').onclick = () => {
+        DOM.globalSearch.value = state.searchQuery = '';
+        state.filterCourse = 'all';
+        DOM.statusTabs.querySelector('[data-tab="all"]').click();
+      };
+    }
   }
 
   function renderTopicRow(top) {
@@ -701,9 +729,9 @@
         <div class="topic-right">
           <!-- Spaced Repetition Dots -->
           <div class="spaced-rep-tracker" title="Spaced Repetition (1st, 2nd, 3rd review)">
-            <div class="rep-dot ${rep[0] ? 'checked' : ''}" data-action="toggle-rep" data-rep-idx="0"></div>
-            <div class="rep-dot ${rep[1] ? 'checked' : ''}" data-action="toggle-rep" data-rep-idx="1"></div>
-            <div class="rep-dot ${rep[2] ? 'checked' : ''}" data-action="toggle-rep" data-rep-idx="2"></div>
+            <button aria-label="Review day 1" aria-pressed="${!!rep[0]}" class="rep-dot ${rep[0] ? 'checked' : ''}" data-action="toggle-rep" data-rep-idx="0"></button>
+            <button aria-label="Review day 3" aria-pressed="${!!rep[1]}" class="rep-dot ${rep[1] ? 'checked' : ''}" data-action="toggle-rep" data-rep-idx="1"></button>
+            <button aria-label="Review day 7" aria-pressed="${!!rep[2]}" class="rep-dot ${rep[2] ? 'checked' : ''}" data-action="toggle-rep" data-rep-idx="2"></button>
           </div>
 
           <span class="topic-weight"><i class="fa-regular fa-clock"></i> ${top.weight || 2}h</span>
@@ -746,7 +774,7 @@
     const topicId = topicRow ? topicRow.getAttribute('data-topic-id') : null;
 
     if (action === 'toggle-course') {
-      if (e.target.closest('button')) return; // ignore click on internal buttons
+      if (state.searchQuery.trim() || state.activeTab !== 'all') return;
       const course = state.courses.find(c => c.id === courseId);
       if (course) {
         course.expanded = !course.expanded;
@@ -861,12 +889,16 @@
         DOM.courseTitleInput.value = course.title;
         DOM.courseCategoryInput.value = course.category || '';
         DOM.courseExamDate.value = course.examDate || '';
-        DOM.courseColorInput.value = course.color || '#0071e3';
+        DOM.courseColorInput.value = courseAccent(course.color);
       }
     } else {
       DOM.courseModalTitle.textContent = 'Create New Course';
       DOM.courseIdInput.value = '';
     }
+    DOM.colorSwatches.forEach((s, i) => {
+      s.setAttribute('aria-label', ['Slate', 'Forest', 'Ochre', 'Plum', 'Clay', 'Teal'][i]);
+      s.classList.toggle('active', s.dataset.color === DOM.courseColorInput.value);
+    });
     DOM.courseModal.classList.add('active');
   }
 
@@ -1278,7 +1310,7 @@
       return;
     }
 
-    const colors = ['#0071e3', '#30d158', '#ff9f0a', '#bf5af2', '#ff453a', '#5e5ce6', '#64d2ff'];
+    const colors = ['#506f8a', '#437662', '#a16c39', '#78668b', '#a45851', '#407780', '#407780'];
     const newCourse = {
       id: 'course-up-' + Date.now(),
       title: courseTitle,
@@ -1304,7 +1336,7 @@
     {
       courseId: 'sem3-dsa',
       courseTitle: 'Data Structures & Algorithms (DSA)',
-      color: '#0071e3',
+      color: '#506f8a',
       resources: [
         {
           title: "Jenny's Lectures - Complete DSA Course",
@@ -1339,7 +1371,7 @@
     {
       courseId: 'sem3-la',
       courseTitle: 'Linear Algebra',
-      color: '#bf5af2',
+      color: '#78668b',
       resources: [
         {
           title: '3Blue1Brown - Essence of Linear Algebra',
@@ -1374,7 +1406,7 @@
     {
       courseId: 'sem3-lp',
       courseTitle: 'Linear Programming & Optimization',
-      color: '#ff9500',
+      color: '#a16c39',
       resources: [
         {
           title: 'Kauserwise - Operations Research Complete Series',
@@ -1402,7 +1434,7 @@
     {
       courseId: 'sem3-dm',
       courseTitle: 'Data Mining & Exploration',
-      color: '#30d158',
+      color: '#437662',
       resources: [
         {
           title: 'Gate Smashers - Data Mining & Data Warehousing',
@@ -1430,7 +1462,7 @@
     {
       courseId: 'sem3-dss',
       courseTitle: 'Decision Support Systems & Data Warehousing',
-      color: '#ff2d55',
+      color: '#a45851',
       resources: [
         {
           title: 'Gate Smashers - Data Warehouse Architecture & OLAP',
@@ -1458,7 +1490,7 @@
     {
       courseId: 'sem3-hindi',
       courseTitle: 'Hindi Bhasha Kaushal (हिंदी भाषा कौशल)',
-      color: '#5e5ce6',
+      color: '#407780',
       resources: [
         {
           title: 'Dr. Pawan Mishra - Hindi Bhasha Kaushal Lectures',
@@ -1519,7 +1551,7 @@
     container.innerHTML = items.map(item => `
       <div class="hub-card">
         <div class="hub-info">
-          <span class="hub-type-badge" style="background: ${item.color}22; color: ${item.color}; border: 1px solid ${item.color}44;">
+          <span class="hub-type-badge">
             ${item.type} &bull; ${item.author}
           </span>
           <h4 class="hub-title">${item.title}</h4>
@@ -1603,7 +1635,7 @@
         if (diffDays === 1) {
           streakState.count++;
           triggerConfetti();
-          showToast(`🔥 Daily Streak Increased to ${streakState.count} Days!`, 'fa-fire', 'var(--accent-amber)');
+          showToast(`🔥 Daily Streak Increased to ${streakState.count} days!`, 'fa-fire', 'var(--accent-amber)');
         } else if (diffDays > 1) {
           streakState.count = 1;
         }
@@ -1622,8 +1654,7 @@
   }
 
   function updateStreakUI() {
-    if (DOM.statStreakCount) DOM.statStreakCount.textContent = `${streakState.count} Day${streakState.count > 1 ? 's' : ''}`;
-    if (DOM.statStreakSub) DOM.statStreakSub.textContent = streakState.count > 1 ? `🔥 Active study streak!` : `Start your daily streak!`;
+    if (DOM.statStreakCount) DOM.statStreakCount.textContent = `${streakState.count} day${streakState.count > 1 ? 's' : ''}`;
     if (DOM.streakModalCount) DOM.streakModalCount.textContent = streakState.count;
 
     if (DOM.streakActivityLog) {
@@ -1796,12 +1827,20 @@
 
   DOM.themeToggle.addEventListener('click', toggleTheme);
 
+  const mobileStatus = document.getElementById('mobile-status');
+  DOM.statusTabs.querySelectorAll('button').forEach(button => {
+    mobileStatus.add(new Option(button.textContent, button.dataset.tab));
+  });
+  mobileStatus.addEventListener('change', () => {
+    DOM.statusTabs.querySelectorAll('button')[mobileStatus.selectedIndex].click();
+  });
+
   DOM.statusTabs.addEventListener('click', function(e) {
     const btn = e.target.closest('.segmented-btn');
     if (!btn) return;
     DOM.statusTabs.querySelectorAll('.segmented-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    state.activeTab = btn.getAttribute('data-tab');
+    state.activeTab = mobileStatus.value = btn.dataset.tab;
     renderApp();
   });
 
@@ -1815,39 +1854,37 @@
     renderApp();
   });
 
-  // Toggle / Pop Out All Syllabi
-  function toggleAllSyllabi() {
-    const areAllExpanded = state.courses.every(c => c.expanded);
-    const nextState = !areAllExpanded;
-
-    state.courses.forEach(c => c.expanded = nextState);
+  DOM.toggleAllSyllabiBtn.addEventListener('click', () => {
+    const visible = state.courses.filter(c => state.filterCourse === 'all' || state.filterCourse === c.id);
+    const expand = !visible.every(c => c.expanded);
+    visible.forEach(c => c.expanded = expand);
     saveState();
+  });
 
-    if (DOM.popoutBtnText) {
-      DOM.popoutBtnText.textContent = nextState ? 'Collapse All Syllabi' : 'Pop Out All Syllabi';
-    }
-
-    if (nextState) {
-      triggerConfetti();
-      showToast('📖 All Course Syllabi Popped Out!', 'fa-book-open', 'var(--accent-blue)');
-    } else {
-      showToast('📕 All Syllabi Collapsed');
-    }
-  }
-
-  if (DOM.toggleAllSyllabiBtn) {
-    DOM.toggleAllSyllabiBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      toggleAllSyllabi();
+  // Keep focus inside the active dialog, then return to its trigger.
+  const workspace = document.querySelector('.app-container');
+  document.querySelectorAll('.modal-overlay').forEach(dialog => {
+    const title = dialog.querySelector('.modal-title');
+    title.id ||= dialog.id + '-title';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', title.id);
+    let trigger;
+    new MutationObserver(() => {
+      const open = dialog.classList.contains('active');
+      if (open) trigger = document.activeElement;
+      workspace.inert = !!document.querySelector('.modal-overlay.active');
+      if (open) {
+        dialog.querySelector('.modal-card').scrollTop = 0;
+        dialog.querySelector('.modal-header button').focus({ preventScroll: true });
+      } else if (trigger?.isConnected) {
+        trigger.focus({ preventScroll: true });
+      }
+    }).observe(dialog, { attributes: true, attributeFilter: ['class'] });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dialog.querySelector('.modal-header button').click();
     });
-  }
-
-  if (DOM.dsProgramTile) {
-    DOM.dsProgramTile.addEventListener('click', function(e) {
-      if (e.target.closest('#toggle-all-syllabi-btn')) return;
-      toggleAllSyllabi();
-    });
-  }
+  });
 
   // Init Date String
   function initDateDisplay() {
