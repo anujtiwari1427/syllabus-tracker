@@ -62,7 +62,9 @@ Install over Daymark 2 or 3 to retain local data. Original Daymark 2 coursework 
 
 ```
 .
-├── index.html       # Main HTML markup, modals, and accessibility structure
+├── index.html       # Landing page with interactive course example
+├── landing.css      # Landing page layout
+├── dashboard.html   # Tracker dashboard and dialogs
 ├── styles.css       # Theme variables and responsive layouts
 ├── icons.css        # Local SVG icons
 ├── app.js           # State engine, Pomodoro timer, syllabus parser, & Study Hub
